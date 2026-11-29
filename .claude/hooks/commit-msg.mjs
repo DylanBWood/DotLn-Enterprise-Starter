@@ -1,6 +1,6 @@
 // Origin: {"ids":["no-attribution"],"loadoutId":"contributor","semanticHash":"fnv1a64:f294438e4b870c21"}
-const { runCommitMessageHook } = await import("../../.runtime/harness/88391c7f22b9c1d3/packages/skeleton/dist/src/harness-host.js");
-const { feedbackBoundary } = await import("../../.runtime/harness/88391c7f22b9c1d3/packages/skeleton/dist/src/feedback-boundary.js");
+const { runCommitMessageHook } = await import("../../.runtime/harness/0f2e3e434025be74/packages/skeleton/dist/src/harness-host.js");
+const { feedbackBoundary } = await import("../../.runtime/harness/0f2e3e434025be74/packages/skeleton/dist/src/feedback-boundary.js");
 await runCommitMessageHook({
   "compilerPackageVersion": "0.45.0",
   "runtime": {
@@ -45,7 +45,7 @@ await runCommitMessageHook({
       },
       {
         "path": "packages/skeleton/dist/src/observed-facts.js",
-        "hash": "fnv1a64:077ed1595327413e"
+        "hash": "fnv1a64:031c54004cffc0e2"
       },
       {
         "path": "packages/skeleton/dist/src/correction-observation.mjs",
@@ -176,7 +176,7 @@ await runCommitMessageHook({
         "hash": "fnv1a64:648734592818b19e"
       }
     ],
-    "snapshot": ".runtime/harness/88391c7f22b9c1d3"
+    "snapshot": ".runtime/harness/0f2e3e434025be74"
   },
   "stops": {
     "dispatch-bound": "advise",

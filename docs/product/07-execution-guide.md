@@ -2540,6 +2540,52 @@ failures behind each are in the
   never precedes the complete run
   ([WO-281-D019](../evidence/WO-281/decisions.md#wo-281-d019--the-operators-word-on-the-time-the-focused-suites-run-one-at-a-time-had-taken-longer-than-a-complete-run-the-rest-go-into-the-one-complete-run);
   [the 2026-11-16 pass](../planning/passes/the-kit-stops-no-work-2026-11-16.md#the-critics-record)).
+- A criterion states one behavior and the command that shows it. A second
+  behavior is a second criterion. Where the behavior is a decision over a
+  closed list of states, the criterion gives the list as a table and
+  nothing else. What the executor may change by decision stays out of it:
+  the name or place of a test, the words a command prints beyond what its
+  reader must be told, the form of a record. Of the eleven criteria that
+  had ended waived or defective by 2026-11-18, eight failed on one clause
+  while their other clauses held
+  ([the 2026-11-23 pass](../planning/passes/the-kit-keeps-working-2026-11-23.md#the-criteria-that-ended-unmet)).
+- A criterion that claims something of every member of a set names the
+  members, in the order or in a list a step writes, or names the check that
+  fails closed on a member it cannot place, and it says that a member found
+  later is a follow-up. WO-288's criterion 23 claimed a property of each
+  time limit the kit ships outside the gate path, and ten of its first
+  eleven verifications each returned it at a site the one before had not
+  named
+  ([the 2026-11-23 pass](../planning/passes/the-kit-keeps-working-2026-11-23.md#why-wo-288-did-not-converge)).
+- No criterion holds that existing cases pass unchanged. It names the
+  behaviors that must still hold and the criterion that changes any of
+  them. WO-287's criterion 4 held the nine refusals' cases unchanged while
+  its criterion 10 removed a sentence one of those cases asserts word for
+  word, and the verifier recorded it defective
+  ([the same pass](../planning/passes/the-kit-keeps-working-2026-11-23.md#the-criteria-that-ended-unmet)).
+- A criterion that an operator's direction adds to a running order is read
+  against this list by the session that amends, before `amend-order`
+  records it. The eight criteria of WO-288's Part F were added in
+  execution and passed no screen, and eight of that order's first eleven
+  verifications returned one of them, criterion 34
+  ([the same pass](../planning/passes/the-kit-keeps-working-2026-11-23.md#why-wo-288-did-not-converge)).
+- A pass counts an order's criteria before it files. No order of ten or
+  fewer criteria filed since 2026-11-08 took more than three verifications;
+  the three larger ones, of 27, 41 and 133 criteria, took three, at least
+  eleven and seven. An order of more than ten says in its Recommended
+  placement why one verification can hold it
+  ([the same pass](../planning/passes/the-kit-keeps-working-2026-11-23.md#why-wo-288-did-not-converge)).
+- Whether a criterion can be settled is judged by the planner and the
+  refuter, and the operator is not asked to work a criterion out. Until
+  the refuter's own judgment covers the criteria (WO-295), a pass has every
+  order it files or changes read by the criteria review,
+  `npm run worker -- review --kind criteria --subject planning`, before its
+  refutation; it applies what the review finds and records each finding
+  with what was done in its document. Until a criterion returned twice has
+  its re-cut (WO-296), a change to a running order's criterion still needs
+  the operator's one recorded authorization: the session writes the amended
+  text and the line that binds it, and asks for nothing else
+  ([the same pass](../planning/passes/the-kit-keeps-working-2026-11-23.md#who-judges-a-criterion)).
 - Five defect classes
   ([the 2026-11-01 pass](../planning/passes/fork-blocks-close-residue-reviews-criteria-desktop-opt-in-2026-11-01.md)):
   a criterion states a behavior observable on the uncommitted candidate by a
@@ -2627,6 +2673,13 @@ planning branch, since `main` requires one; the `:memo:` title rule applies.
 
 ### The queue form
 
+The form is retired on the merge of the planning pass of 2026-11-25: no
+pass files an order with parts, and what the operator combines is planned
+from its end as one design
+([how work runs](14-how-work-runs.md#4-how-the-queue-runs)). This section
+stays while WO-288, the last order in the form, is open; WO-315 removes it
+and the code that serves it once that order is closed or withdrawn.
+
 A pass may file several queued orders as the parts of one order, under
 one activation, one verification, one final review and one release. The
 operator made it a form a planner can choose on 2026-11-16
@@ -2646,6 +2699,12 @@ order goes alone and first. And the whole would be more than one
 verification can hold: a queue is cut into two or three orders of the
 form, what is needed soonest first, before it is filed as one of many
 parts.
+
+The first of these holds while the order runs as well. What an instance
+is stopped on is never added to a running order as a part, since it then
+ships only when every other part's criteria hold. It is filed by itself
+and placed ahead
+([the 2026-11-23 pass](../planning/passes/the-kit-keeps-working-2026-11-23.md#why-a-session-stops-and-asks)).
 
 **How it is filed.** Each absorbed order stays a file, as an umbrella
 record, and its design, observed gap, plan and known issues are read from
@@ -2694,13 +2753,24 @@ order whose output a part consumes.
    section whole.
 8. The executor states the bound the order needs once, at its start, and
    records the operator's acceptance; it does not ask again part by part.
-9. Verification and final review read with one worker for each part and
-   one for what the parts share, and then send workers over whatever
-   those left unread.
+9. The first verification and the final review read with one worker for
+   each part and one for what the parts share, and then send workers over
+   whatever those left unread. A verification that follows a repair reads
+   as any re-verification does (§Verification review and attack): it reproduces the latest report's blocking findings, re-derives the
+   criteria whose surfaces the repair changed and carries the others with
+   their evidence. That bounds what it looks for and not what counts: a
+   defect it meets elsewhere that breaks no criterion is a follow-up, and
+   one that shows a criterion unmet, or that the change breaks on a
+   supported input something `main` did, blocks
+   ([the 2026-11-23 pass](../planning/passes/the-kit-keeps-working-2026-11-23.md#why-wo-288-did-not-converge)).
 10. A part can be cut on the operator's word without rewriting another.
     The cut amends the queue order, makes the part's record an open order
     again by removing its umbrella label and its typed `superseded` entry,
-    gives it an entry in the sequence and regenerates the index.
+    gives it an entry in the sequence and regenerates the index. When two
+    verifications have returned the same criterion, the executor weighs
+    the cut and the amendment of that criterion against a third repair,
+    and says once, in its handoff message, which it recommends and what
+    the order would keep and lose, with an amended criterion written out.
 
 The workers, the critic's interval and any midpoint are the order's to
 state. In this repository the critic on a cadence is on for an order of
@@ -4529,18 +4599,19 @@ Expected-data changes name their cause and provenance in decisions; consistency
 review traces changed contracts through their consumers with file-level source
 and generated evidence, including fixtures, manifests and installed guidance.
 
-- **The standing file.** An executor that stops with its order unfinished,
-  at the day's figure or for any other reason, finishes the step in hand and
-  writes `docs/evidence/WO-NNN/standing.md` before it ends the turn: the steps
-  of the execution plan done, the step in hand and its state, what comes
-  next, and what is undecided. It replaces the file at each stop. The
-  briefing of an active order names the file while it exists, as a repair's
-  does, and the phase's completion (`implementation-ready`, or
-  `repair-complete` in a repair) removes it and says so, so the file is never
-  committed and the handoff file is never edited for it. A day's figure
-  (`spend.daily` in the budgets) only adds the line that asks for the stop;
-  it refuses nothing
-  ([decision](../evidence/WO-276/decisions.md#wo-276-d098--part-p-begins-on-checkpoint-45-the-bound-reads-worked-time-from-the-phases-journals-the-days-figure-is-advisory-and-the-standing-is-a-file-of-its-own-with-the-parts-consumer-map-and-its-two-gates)).
+- **The standing file.** An executor that stops with its order unfinished
+  finishes the step in hand and writes `docs/evidence/WO-NNN/standing.md`
+  before it ends the turn: the steps of the execution plan done, the step in
+  hand and its state, what comes next, and what is undecided. It replaces
+  the file at each stop. The briefing of an active order names the file
+  while it exists, as a repair's does, and the phase's completion
+  (`implementation-ready`, or `repair-complete` in a repair) removes it and
+  says so, so the file is never committed and the handoff file is never
+  edited for it. A day's figure (`spend.daily` in the budgets) asks for no
+  stop: at or above it the prompt's facts say that the figure is reached,
+  which informs the operator, ends no turn and refuses nothing
+  ([the figure and the standing](../evidence/WO-276/decisions.md#wo-276-d098--part-p-begins-on-checkpoint-45-the-bound-reads-worked-time-from-the-phases-journals-the-days-figure-is-advisory-and-the-standing-is-a-file-of-its-own-with-the-parts-consumer-map-and-its-two-gates),
+  [a reached figure ends no turn](../evidence/WO-297/decisions.md#wo-297-d002--a-reached-daily-figure-ends-no-turn)).
 - **The handoff sequence (2026-10-07 pass, revised 2026-10-19).** Finish
   source edits, run `npm run format`, use `npm run sync` for stale
   publication, bookkeeping and installed-harness artifacts (a gate compiles a

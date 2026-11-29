@@ -47,9 +47,8 @@ export interface DailyUse {
  * whose sessions ran a model with no declared price, attest no model or hold
  * no count, the estimate reads `unknown` beside the day's tokens, with what
  * the priced sessions alone come to where that is known. At or above a
- * figure, by the estimate or by that least amount, the line says to finish
- * the step in hand, write the standing and end the turn. It is advisory and
- * refuses nothing. */
+ * figure, by the estimate or by that least amount, the line says that the
+ * figure is reached. It informs the operator: no role ends a turn for it. */
 export declare function renderDailyUse(figure: DailyFigure, use: DailyUse): string;
 export declare function scanHedges(text: string, facts: ReturnType<typeof observedFacts>): {
     phrase: string;
