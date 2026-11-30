@@ -967,7 +967,7 @@ config = { event: "UserPromptSubmit" }, advised = []) {
         };
     }
     return {
-        refusal: `DOTLN_HARNESS_REFUSED: ${intent} is not a legal dispatch in phase ${control.phase}; legal actions: ${legal.join(", ") || "none"}`,
+        refusal: `DOTLN_HARNESS_REFUSED: ${intent} is not a legal dispatch in phase ${control.phase}; legal actions: ${legal.join(", ") || "none"}${control.phase === "held" ? "\nThe order's status prints its accept-overrun failedJudgments release command." : ""}`,
     };
 }
 const record = (root, input, value) => {

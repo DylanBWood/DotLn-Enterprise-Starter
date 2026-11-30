@@ -101,6 +101,7 @@ export const STOPS = Object.freeze([
     row("hook-input", "host", "the hook protocol: an input the hook cannot decode", HOOK, ["S19"]),
     row("target-runtime", "host", "a target worktree's guard: the launchpad's runtime it cannot reach judges nothing", TARGET, ["S28"]),
     // ---- a budget
+    row("judgment-bound", "bound", "the line: an order is not repaired a fourth time in one activation on its owner's silence", "npm run resume, at a failed verification or final review, and the drive", []),
     row("dispatch-bound", "bound", "a dispatch's wall clock and its number of complete runs", `${HOOK}, the bounded probe wrapper, a re-dispatch and ${GATE}'s host row`, ["S16", "S90", "S102"]),
     row("worker-cap", "bound", "the worker uses one spawning session may make", `${HOOK} and the review helper's own launch`, ["S17"]),
     row("driven-budget", "bound", "the worker uses a whole drive may make", `${BOTH}, the review helper's own launch, and the driver before a phase and as it reads the helpers a Codex worker reports`, ["S18", "S37"]),

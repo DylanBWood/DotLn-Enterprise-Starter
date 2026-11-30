@@ -1,6 +1,6 @@
 // Origin: {"ids":["no-attribution"],"loadoutId":"contributor","semanticHash":"fnv1a64:f294438e4b870c21"}
-const { runCommitMessageHook } = await import("../../.runtime/harness/930404f30d301686/packages/skeleton/dist/src/harness-host.js");
-const { feedbackBoundary } = await import("../../.runtime/harness/930404f30d301686/packages/skeleton/dist/src/feedback-boundary.js");
+const { runCommitMessageHook } = await import("../../.runtime/harness/6d4e96a9dcf44c5e/packages/skeleton/dist/src/harness-host.js");
+const { feedbackBoundary } = await import("../../.runtime/harness/6d4e96a9dcf44c5e/packages/skeleton/dist/src/feedback-boundary.js");
 await runCommitMessageHook({
   "compilerPackageVersion": "0.45.0",
   "runtime": {
@@ -37,7 +37,7 @@ await runCommitMessageHook({
       },
       {
         "path": "packages/skeleton/dist/src/harness-host.js",
-        "hash": "fnv1a64:ce028f30b3fb7374"
+        "hash": "fnv1a64:297125cc88efdf70"
       },
       {
         "path": "packages/skeleton/dist/src/subagent-budget.js",
@@ -176,7 +176,7 @@ await runCommitMessageHook({
         "hash": "fnv1a64:648734592818b19e"
       }
     ],
-    "snapshot": ".runtime/harness/930404f30d301686"
+    "snapshot": ".runtime/harness/6d4e96a9dcf44c5e"
   },
   "stops": {
     "contribution-signoff": "advise",
@@ -218,6 +218,7 @@ await runCommitMessageHook({
     "host-file-events": "advise",
     "host-memory": "advise",
     "host-toolchain": "advise",
+    "judgment-bound": "advise",
     "live-gate": "advise",
     "planning-branch": "advise",
     "router": "advise",
