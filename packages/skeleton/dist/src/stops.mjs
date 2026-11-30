@@ -84,6 +84,7 @@ export const STOPS = Object.freeze([
     row("attribution", "work", "the author's rule that no commit or pull request carries AI attribution", `the commit-message hook, and ${TARGET}`, ["S27", "S41"], { unit: "no-attribution" }),
     row("docs-private-path", "work", "a home directory or private temporary path written into a committed file", `${GATE}'s document check`, ["S121"]),
     // ---- the kit's own records, order and form: advised in an instance
+    row("contribution-signoff", "record", "the launchpad's contributor sign-off record", "the launchpad branch's worktree publish", []),
     row("live-gate", "record", "the bytes a running gate is judging", `${BOTH}, and a prompt's dispatch`, ["S08", "S24", "S39"]),
     row("planning-branch", "record", "a planning pass that stays document-only", HOOK, ["S09"]),
     row("router", "record", "a drive's order: its router routes and edits nothing", HOOK, ["S11", "S12", "S13"]),
