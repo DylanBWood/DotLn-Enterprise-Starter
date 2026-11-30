@@ -276,9 +276,23 @@ test("WO-164 console collection spawns a constant number of processes and Git re
         const gitSource = readFileSync(gitModule, "utf8");
         const controlModule = join(repo, "scripts/lib/control-store.mjs");
         const controlSource = readFileSync(controlModule, "utf8");
-        writeFileSync(controlModule, controlSource.replace("export const readControls = (root, revisions) => {", 'export const readControls = (root, revisions) => { if (revisions.length > 1) throw new Error("fixture aggregate control overflow");'));
+        const faultReceipt = join(base, "aggregate-control-failed");
+        const fixtureControl = controlSource.replace("export const readControls =", "const fixtureReadControls =");
+        assert.notEqual(fixtureControl, controlSource);
+        writeFileSync(controlModule, fixtureControl +
+            `
+import { writeFileSync } from "node:fs";
+export function readControls(root, revisions, ...rest) {
+  if (revisions.length > 1) {
+    writeFileSync(${JSON.stringify(faultReceipt)}, "failed");
+    throw new Error("fixture aggregate control overflow");
+  }
+  return fixtureReadControls(root, revisions, ...rest);
+}
+`);
         writeFileSync(gitModule, gitSource.replace("export const runGitPathList = (cwd, args, options = {}) => {", 'export const runGitPathList = (cwd, args, options = {}) => { if (args.includes("--stdin")) throw new Error("fixture aggregate diff overflow");'));
         assert.equal(listCold(), releases(many.sources));
+        assert.equal(readFileSync(faultReceipt, "utf8"), "failed");
         writeFileSync(gitModule, gitSource);
         writeFileSync(controlModule, controlSource);
         // A manifest whose changedFiles is not a list attributes nothing, as an
