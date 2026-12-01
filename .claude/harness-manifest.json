@@ -282,11 +282,11 @@
               "path": "packages/skeleton/dist/src/feedback-source-comments.js"
             },
             {
-              "hash": "fnv1a64:297125cc88efdf70",
+              "hash": "fnv1a64:364e3d8bddd70c93",
               "path": "packages/skeleton/dist/src/harness-host.js"
             },
             {
-              "hash": "fnv1a64:c123834299c9d406",
+              "hash": "fnv1a64:e1c2df8cfbe0191f",
               "path": "packages/skeleton/dist/src/subagent-budget.js"
             },
             {
@@ -423,7 +423,7 @@
             }
           ],
           "skeletonVersion": "0.46.0",
-          "snapshot": ".runtime/harness/f625c1f7fddb54d6"
+          "snapshot": ".runtime/harness/eedbc2e8f79e3a50"
         },
         "settings": {
           "allow": true,
@@ -496,13 +496,13 @@
       },
       "loadout": {
         "id": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21",
-        "targetHash": "fnv1a64:978fb90599ee2eba"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33",
+        "targetHash": "fnv1a64:46e03e0c7ff37a70"
       },
       "files": [
         {
           "path": ".claude/agents/dotln-executor.md",
-          "hash": "fnv1a64:ef3f339639338dfc",
+          "hash": "fnv1a64:2d5c8aa9f729af42",
           "origin": {
             "ids": [
               "contributor.executor",
@@ -514,13 +514,13 @@
               "contributor.verifier"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 7
         },
         {
           "path": ".claude/agents/dotln-release-close.md",
-          "hash": "fnv1a64:74c7edf91e3ed0df",
+          "hash": "fnv1a64:901d64e08eacc075",
           "origin": {
             "ids": [
               "contributor.executor",
@@ -532,13 +532,13 @@
               "contributor.verifier"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 7
         },
         {
           "path": ".claude/agents/dotln-reviewer.md",
-          "hash": "fnv1a64:508997d84268c752",
+          "hash": "fnv1a64:39c36ea3c5162224",
           "origin": {
             "ids": [
               "contributor.executor",
@@ -550,13 +550,13 @@
               "contributor.verifier"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 7
         },
         {
           "path": ".claude/agents/dotln-verifier.md",
-          "hash": "fnv1a64:b852362740c9c1ef",
+          "hash": "fnv1a64:917ad26184e861c5",
           "origin": {
             "ids": [
               "contributor.executor",
@@ -568,13 +568,13 @@
               "contributor.verifier"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 7
         },
         {
           "path": ".claude/agents/dotln-worker.md",
-          "hash": "fnv1a64:c52b92c06143f46b",
+          "hash": "fnv1a64:0b390c2ede74e279",
           "origin": {
             "ids": [
               "contributor.executor",
@@ -586,13 +586,13 @@
               "contributor.verifier"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 7
         },
         {
           "path": ".claude/hooks/agent-finished.mjs",
-          "hash": "fnv1a64:a0f1689cb337b79d",
+          "hash": "fnv1a64:596c015c30c99add",
           "origin": {
             "ids": [
               "contributor.executor",
@@ -604,25 +604,25 @@
               "contributor.verifier"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 1
         },
         {
           "path": ".claude/hooks/commit-msg.mjs",
-          "hash": "fnv1a64:10809040efa542ec",
+          "hash": "fnv1a64:675d5d54520d3bdc",
           "origin": {
             "ids": [
               "no-attribution"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 1
         },
         {
           "path": ".claude/hooks/concurrent-work-requires-worktrees.mjs",
-          "hash": "fnv1a64:788eed6859360c26",
+          "hash": "fnv1a64:dd80f5a3ff585136",
           "origin": {
             "ids": [
               "concurrent-work-requires-worktrees",
@@ -634,13 +634,13 @@
               "contributor.verifier"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 2
         },
         {
           "path": ".claude/hooks/failure-observer.mjs",
-          "hash": "fnv1a64:081131bb575b39f0",
+          "hash": "fnv1a64:51d20898639ca9c8",
           "origin": {
             "ids": [
               "contributor.executor",
@@ -652,13 +652,13 @@
               "contributor.verifier"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 1
         },
         {
           "path": ".claude/hooks/finish.mjs",
-          "hash": "fnv1a64:3ac258b0c19261d4",
+          "hash": "fnv1a64:92338e54cb7c8965",
           "origin": {
             "ids": [
               "anti-oscillation",
@@ -680,13 +680,13 @@
               "verify-app-before-done"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 6
         },
         {
           "path": ".claude/hooks/no-attribution.mjs",
-          "hash": "fnv1a64:41998eae319e34e8",
+          "hash": "fnv1a64:275913ff2102f384",
           "origin": {
             "ids": [
               "contributor.executor",
@@ -698,13 +698,13 @@
               "no-attribution"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 2
         },
         {
           "path": ".claude/hooks/no-lint-type-disables-as-fixes.mjs",
-          "hash": "fnv1a64:3d5e70d6aaf96954",
+          "hash": "fnv1a64:c69bca02e1a780cc",
           "origin": {
             "ids": [
               "contributor.executor",
@@ -716,13 +716,13 @@
               "no-lint-type-disables-as-fixes"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 1
         },
         {
           "path": ".claude/hooks/permission-denied.mjs",
-          "hash": "fnv1a64:73a7b821abf3b955",
+          "hash": "fnv1a64:09167fd190ebd369",
           "origin": {
             "ids": [
               "contributor.executor",
@@ -734,13 +734,13 @@
               "contributor.verifier"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 1
         },
         {
           "path": ".claude/hooks/permissions.mjs",
-          "hash": "fnv1a64:d1233ff726628957",
+          "hash": "fnv1a64:9b5e5f25ff5b3ed3",
           "origin": {
             "ids": [
               "contributor.executor",
@@ -752,13 +752,13 @@
               "contributor.verifier"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 2
         },
         {
           "path": ".claude/hooks/read-observer.mjs",
-          "hash": "fnv1a64:2053bb8cf368eb51",
+          "hash": "fnv1a64:347cd038237dce82",
           "origin": {
             "ids": [
               "contributor.executor",
@@ -772,13 +772,13 @@
               "verify-app-before-done"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 1
         },
         {
           "path": ".claude/hooks/session.mjs",
-          "hash": "fnv1a64:17e7c2f13e4bf481",
+          "hash": "fnv1a64:17ef488db6438a0d",
           "origin": {
             "ids": [
               "contributor.executor",
@@ -790,13 +790,13 @@
               "contributor.verifier"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 1
         },
         {
           "path": ".claude/hooks/write-observer.mjs",
-          "hash": "fnv1a64:9332d6aa83d26454",
+          "hash": "fnv1a64:73805b99b5106911",
           "origin": {
             "ids": [
               "contributor.executor",
@@ -808,7 +808,7 @@
               "read-your-own-output"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 1
         },
@@ -846,13 +846,13 @@
               "verify-app-before-done"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 2
         },
         {
           "path": ".claude/skills/dotln-executor/SKILL.md",
-          "hash": "fnv1a64:43c138f6b0e4840c",
+          "hash": "fnv1a64:8a613062cd6e3171",
           "origin": {
             "ids": [
               "adjacent-repair",
@@ -876,13 +876,13 @@
               "verify-app-before-done"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 7
         },
         {
           "path": ".claude/skills/dotln-planner/SKILL.md",
-          "hash": "fnv1a64:6ec0f29e6452f68c",
+          "hash": "fnv1a64:c8bbbaf14337e4f3",
           "origin": {
             "ids": [
               "anti-oscillation",
@@ -900,13 +900,13 @@
               "verify-app-before-done"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 7
         },
         {
           "path": ".claude/skills/dotln-refuter/SKILL.md",
-          "hash": "fnv1a64:dae51b040f2ab2a8",
+          "hash": "fnv1a64:28a3277c727f0cbd",
           "origin": {
             "ids": [
               "anti-oscillation",
@@ -924,13 +924,13 @@
               "verify-app-before-done"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 7
         },
         {
           "path": ".claude/skills/dotln-release-close/SKILL.md",
-          "hash": "fnv1a64:b57435870d8682e6",
+          "hash": "fnv1a64:7eab8c14dd32d59b",
           "origin": {
             "ids": [
               "anti-oscillation",
@@ -948,13 +948,13 @@
               "verify-app-before-done"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 7
         },
         {
           "path": ".claude/skills/dotln-reviewer/SKILL.md",
-          "hash": "fnv1a64:8e4160b82ec62954",
+          "hash": "fnv1a64:993b75ad8bc7dcfd",
           "origin": {
             "ids": [
               "anti-oscillation",
@@ -972,13 +972,13 @@
               "verify-app-before-done"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 7
         },
         {
           "path": ".claude/skills/dotln-router/SKILL.md",
-          "hash": "fnv1a64:f0ce10630eefd390",
+          "hash": "fnv1a64:d7b8e0fa32c9bdca",
           "origin": {
             "ids": [
               "anti-oscillation",
@@ -996,13 +996,13 @@
               "verify-app-before-done"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 7
         },
         {
           "path": ".claude/skills/dotln-verifier/SKILL.md",
-          "hash": "fnv1a64:d705c44f4a00f758",
+          "hash": "fnv1a64:d719bd7bf5e73efb",
           "origin": {
             "ids": [
               "anti-oscillation",
@@ -1020,19 +1020,19 @@
               "verify-app-before-done"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 7
         },
         {
           "path": "CLAUDE.md",
-          "hash": "fnv1a64:cdf1419a4cd31d23",
+          "hash": "fnv1a64:a99ebc62d76a38e1",
           "origin": {
             "ids": [
               "clean-room"
             ],
             "loadoutId": "contributor",
-            "semanticHash": "fnv1a64:f294438e4b870c21"
+            "semanticHash": "fnv1a64:fdd350480c3d6b33"
           },
           "rung": 8
         }
@@ -1068,14 +1068,14 @@
           "verify-app-before-done"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       }
     }
   ],
   "installed": [
     {
       "path": ".claude/agents/dotln-executor.md",
-      "hash": "fnv1a64:ef3f339639338dfc",
+      "hash": "fnv1a64:2d5c8aa9f729af42",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1088,13 +1088,13 @@
           "contributor.verifier"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 7
     },
     {
       "path": ".claude/agents/dotln-release-close.md",
-      "hash": "fnv1a64:74c7edf91e3ed0df",
+      "hash": "fnv1a64:901d64e08eacc075",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1107,13 +1107,13 @@
           "contributor.verifier"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 7
     },
     {
       "path": ".claude/agents/dotln-reviewer.md",
-      "hash": "fnv1a64:508997d84268c752",
+      "hash": "fnv1a64:39c36ea3c5162224",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1126,13 +1126,13 @@
           "contributor.verifier"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 7
     },
     {
       "path": ".claude/agents/dotln-verifier.md",
-      "hash": "fnv1a64:b852362740c9c1ef",
+      "hash": "fnv1a64:917ad26184e861c5",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1145,13 +1145,13 @@
           "contributor.verifier"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 7
     },
     {
       "path": ".claude/agents/dotln-worker.md",
-      "hash": "fnv1a64:c52b92c06143f46b",
+      "hash": "fnv1a64:0b390c2ede74e279",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1164,13 +1164,13 @@
           "contributor.verifier"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 7
     },
     {
       "path": ".claude/hooks/agent-finished.mjs",
-      "hash": "fnv1a64:a0f1689cb337b79d",
+      "hash": "fnv1a64:596c015c30c99add",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1183,26 +1183,26 @@
           "contributor.verifier"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 1
     },
     {
       "path": ".claude/hooks/commit-msg.mjs",
-      "hash": "fnv1a64:10809040efa542ec",
+      "hash": "fnv1a64:675d5d54520d3bdc",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
           "no-attribution"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 1
     },
     {
       "path": ".claude/hooks/concurrent-work-requires-worktrees.mjs",
-      "hash": "fnv1a64:788eed6859360c26",
+      "hash": "fnv1a64:dd80f5a3ff585136",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1215,13 +1215,13 @@
           "contributor.verifier"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 2
     },
     {
       "path": ".claude/hooks/failure-observer.mjs",
-      "hash": "fnv1a64:081131bb575b39f0",
+      "hash": "fnv1a64:51d20898639ca9c8",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1234,13 +1234,13 @@
           "contributor.verifier"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 1
     },
     {
       "path": ".claude/hooks/finish.mjs",
-      "hash": "fnv1a64:3ac258b0c19261d4",
+      "hash": "fnv1a64:92338e54cb7c8965",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1263,13 +1263,13 @@
           "verify-app-before-done"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 6
     },
     {
       "path": ".claude/hooks/no-attribution.mjs",
-      "hash": "fnv1a64:41998eae319e34e8",
+      "hash": "fnv1a64:275913ff2102f384",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1282,13 +1282,13 @@
           "no-attribution"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 2
     },
     {
       "path": ".claude/hooks/no-lint-type-disables-as-fixes.mjs",
-      "hash": "fnv1a64:3d5e70d6aaf96954",
+      "hash": "fnv1a64:c69bca02e1a780cc",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1301,13 +1301,13 @@
           "no-lint-type-disables-as-fixes"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 1
     },
     {
       "path": ".claude/hooks/permission-denied.mjs",
-      "hash": "fnv1a64:73a7b821abf3b955",
+      "hash": "fnv1a64:09167fd190ebd369",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1320,13 +1320,13 @@
           "contributor.verifier"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 1
     },
     {
       "path": ".claude/hooks/permissions.mjs",
-      "hash": "fnv1a64:d1233ff726628957",
+      "hash": "fnv1a64:9b5e5f25ff5b3ed3",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1339,13 +1339,13 @@
           "contributor.verifier"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 2
     },
     {
       "path": ".claude/hooks/read-observer.mjs",
-      "hash": "fnv1a64:2053bb8cf368eb51",
+      "hash": "fnv1a64:347cd038237dce82",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1360,13 +1360,13 @@
           "verify-app-before-done"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 1
     },
     {
       "path": ".claude/hooks/session.mjs",
-      "hash": "fnv1a64:17e7c2f13e4bf481",
+      "hash": "fnv1a64:17ef488db6438a0d",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1379,13 +1379,13 @@
           "contributor.verifier"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 1
     },
     {
       "path": ".claude/hooks/write-observer.mjs",
-      "hash": "fnv1a64:9332d6aa83d26454",
+      "hash": "fnv1a64:73805b99b5106911",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1398,7 +1398,7 @@
           "read-your-own-output"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 1
     },
@@ -1437,13 +1437,13 @@
           "verify-app-before-done"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 2
     },
     {
       "path": ".claude/skills/dotln-executor/SKILL.md",
-      "hash": "fnv1a64:43c138f6b0e4840c",
+      "hash": "fnv1a64:8a613062cd6e3171",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1468,13 +1468,13 @@
           "verify-app-before-done"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 7
     },
     {
       "path": ".claude/skills/dotln-planner/SKILL.md",
-      "hash": "fnv1a64:6ec0f29e6452f68c",
+      "hash": "fnv1a64:c8bbbaf14337e4f3",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1493,13 +1493,13 @@
           "verify-app-before-done"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 7
     },
     {
       "path": ".claude/skills/dotln-refuter/SKILL.md",
-      "hash": "fnv1a64:dae51b040f2ab2a8",
+      "hash": "fnv1a64:28a3277c727f0cbd",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1518,13 +1518,13 @@
           "verify-app-before-done"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 7
     },
     {
       "path": ".claude/skills/dotln-release-close/SKILL.md",
-      "hash": "fnv1a64:b57435870d8682e6",
+      "hash": "fnv1a64:7eab8c14dd32d59b",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1543,13 +1543,13 @@
           "verify-app-before-done"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 7
     },
     {
       "path": ".claude/skills/dotln-reviewer/SKILL.md",
-      "hash": "fnv1a64:8e4160b82ec62954",
+      "hash": "fnv1a64:993b75ad8bc7dcfd",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1568,13 +1568,13 @@
           "verify-app-before-done"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 7
     },
     {
       "path": ".claude/skills/dotln-router/SKILL.md",
-      "hash": "fnv1a64:f0ce10630eefd390",
+      "hash": "fnv1a64:d7b8e0fa32c9bdca",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1593,13 +1593,13 @@
           "verify-app-before-done"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 7
     },
     {
       "path": ".claude/skills/dotln-verifier/SKILL.md",
-      "hash": "fnv1a64:d705c44f4a00f758",
+      "hash": "fnv1a64:d719bd7bf5e73efb",
       "hashScope": "whole-file",
       "origin": {
         "ids": [
@@ -1618,7 +1618,7 @@
           "verify-app-before-done"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 7
     },
@@ -1631,7 +1631,7 @@
           "clean-room"
         ],
         "loadoutId": "contributor",
-        "semanticHash": "fnv1a64:f294438e4b870c21"
+        "semanticHash": "fnv1a64:fdd350480c3d6b33"
       },
       "rung": 8
     }
@@ -1682,6 +1682,6 @@
       "verify-app-before-done"
     ],
     "loadoutId": "contributor",
-    "semanticHash": "fnv1a64:f294438e4b870c21"
+    "semanticHash": "fnv1a64:fdd350480c3d6b33"
   }
 }

@@ -292,13 +292,13 @@ export function admitSubagentTool(root, directory, input, spawn, options = {}) {
                 : options.cap;
         return transaction(directory, input.session_id, (p) => {
             const counter = readCounter(p.counter);
-            const refusalText = () => `DOTLN_SUBAGENT_CAP_REFUSED: count ${observation(counter, cap).countKind === "minimum-observed" ? "at least " : ""}${observation(counter, cap).count}, cap ${cap}; ${budgetsLabel(root)} subagentCap, or the cap accepted for this dispatch, would be exceeded. Every launch, re-task and kit launch counts one use; batch the remaining work into fewer uses. The operator can state a larger cap for this dispatch in ordinary language; record it with npm run resume -- accept-overrun subagentCap --ceiling <n|unlimited> --reason <text> --capture <path> --capture-hash sha256:<digest> <actor-flags>, and never by editing the budgets file.`;
+            const capObservation = () => `DOTLN_SUBAGENT_CAP_REFUSED: count ${observation(counter, cap).countKind === "minimum-observed" ? "at least " : ""}${observation(counter, cap).count}, cap ${cap}; ${budgetsLabel(root)} subagentCap, or the cap accepted for this dispatch, would be exceeded.`;
+            const refusalText = () => `${capObservation()} Every launch, re-task and kit launch counts one use; batch the remaining work into fewer uses. The operator can state a larger cap for this dispatch in ordinary language; record it with npm run resume -- accept-overrun subagentCap --ceiling <n|unlimited> --reason <text> --capture <path> --capture-hash sha256:<digest> <actor-flags>, and never by editing the budgets file.`;
             const refuse = () => {
                 save(p.counter, counter);
                 return { refusal: refusalText(), usage: observation(counter, cap) };
             };
-            // What the refusal would have said of the first use past a cap that
-            // is not enforced, read before that use is counted.
+            // Record the count before admitting the first use past an advisory cap.
             let exceeded;
             const spawner = options.spawner ? hash(options.spawner) : undefined;
             const spawnerUses = (candidate) => spawnerUseCount(candidate, spawner);
@@ -308,7 +308,7 @@ export function admitSubagentTool(root, directory, input, spawn, options = {}) {
                         spawnerUses(candidate) <= options.spawnerCap);
                 if (within || options.enforce !== false)
                     return within;
-                exceeded ??= refusalText();
+                exceeded ??= capObservation();
                 return true;
             };
             const unattributed = (what) => {
@@ -351,7 +351,7 @@ export function admitSubagentTool(root, directory, input, spawn, options = {}) {
                         if (cap !== null && observation(counter, cap).count >= cap) {
                             if (options.enforce !== false)
                                 return refuse();
-                            exceeded ??= refusalText();
+                            exceeded ??= capObservation();
                         }
                         counter.workflows.push(invocation);
                     }

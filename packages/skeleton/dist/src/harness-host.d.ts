@@ -90,6 +90,11 @@ export interface HarnessSession {
         phaseBoundary: string;
         unavailable?: string;
     };
+    dispatchObservation?: {
+        phaseBoundary: string;
+        eventCount: number;
+        startedAt: string;
+    };
     role?: string;
     routerLaunchRefused?: boolean;
     nativePhaseEntered?: boolean;
@@ -256,7 +261,7 @@ export declare function harnessControl(root: string, workOrder?: string): Contro
  * boundary on the tool path either, so the dispatch takes none.
  */
 export declare function dispatchAdmissionPolicy(root: string): CompiledFeedback | null;
-export declare function recordOperatorMessage(root: string, input: HarnessInput, source?: string): void;
+export declare function recordOperatorMessage(root: string, input: HarnessInput, source?: string, workerNames?: readonly string[]): void;
 /** Codex exposes dispatches here, not a prompt hook or mid-turn inbox. */
 export declare function recordCodexDispatch(root: string, sessionId: string, action: string, workOrder?: string): void;
 interface ProcessRow {

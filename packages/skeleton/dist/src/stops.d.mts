@@ -148,5 +148,6 @@ export declare function stopRefusal(id: string, reason: string, { hook, covered 
 }): string;
 /** What a stop says when it advises and the work goes on: what it found,
  * its id, what it protects and the line that makes it refuse or be quiet.
- * @param {string} id @param {string} reason */
-export declare function stopAdvisory(id: string, reason: string): string;
+ * Callers supply the observation before attaching a refusal's remedy.
+ * @param {string} id @param {string} observation */
+export declare function stopAdvisory(id: string, observation: string): string;
