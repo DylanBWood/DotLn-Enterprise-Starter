@@ -60,6 +60,7 @@ export const TIME_LIMITS = Object.freeze({
     "evidence.owner-start": limit(1_000, "the read of a gate owner's start time from the process table, in a gate and in every write or shell hook, whose own bound is fixed", "the owner is judged alive by signal alone"),
     "probe.command": limit(900_000, "a command under node scripts/harness.mjs bounded with no --timeout-seconds", "the command is ended and the probe fails as time"),
     "probe.test-selection": limit(21_600_000, "a test selection under node scripts/harness.mjs bounded, complete or by name; each task inside it keeps its own limit", "the selection is ended and the probe fails as time"),
+    "worktree.target-start-fetch": limit(600_000, "the remote base-branch lookup and fetch for an unpinned target order at worktree start", "the start uses the clone's cached base and reports its commit and date"),
     "host.temp-root": limit(2_000, "the read of the user's temporary directory, where gates, probes and the guard keep host state; a dispatch reads it too, under the hook's own fixed bound", "the gate, probe or guard that asked fails before it starts"),
     "host.census": limit(10_000, "each native process census of the memory monitor", "every running task fails as monitor-unavailable"),
     "host.footprint-fallback": limit(20_000, "the top reading used when a full census fails", "the census fails as monitor-unavailable"),
