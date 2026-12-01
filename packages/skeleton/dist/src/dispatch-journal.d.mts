@@ -39,8 +39,11 @@ export declare function readDispatchJournal(file: string): import("./harness-hos
  * the file's order. A missing file has no rows. A line that does not parse,
  * such as a write cut short, is passed over, because the rows around it
  * still stand. Anything but a regular file is refused.
- * @param {string} file @returns {Record<string, any>[]} */
-export declare function readJournalRows(file: string): Record<string, any>[];
+ * A reader that needs an unbroken interval can observe the number of parsed
+ * rows before each unreadable line.
+ * @param {string} file @param {(rowCount: number) => void} [onUnreadableRowCount]
+ * @returns {Record<string, any>[]} */
+export declare function readJournalRows(file: string, onUnreadableRowCount?: (rowCount: number) => void): Record<string, any>[];
 /** @param {string} dir */
 export declare function readDispatchJournals(dir: string): {
     key: string;

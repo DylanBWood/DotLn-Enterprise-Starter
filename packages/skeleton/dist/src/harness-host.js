@@ -69,6 +69,7 @@ function decodeHarnessRecord(value, expectedEvent) {
         "harness_version",
         "prompt",
         "reason",
+        "source",
         "tool_input",
         "tool_response",
         "effort",
@@ -1163,7 +1164,9 @@ function agentHandback(prompt) {
     }
     return blocks > 0;
 }
-function promptRoute(input) {
+const interruptText = (text) => text === "[Request interrupted by user]" ||
+    text === "[Request interrupted by user for tool use]";
+function promptRoute(input, transcript) {
     // UserPromptSubmit has no documented route field. A worker's hand-back is
     // the host's by its envelope whatever the transcript says, because the host
     // queues it as a prompt. Otherwise the latest native message with the same
@@ -1179,9 +1182,8 @@ function promptRoute(input) {
         };
     const queued = (mode) => mode === "task-notification" ? "host-task-notification" : "operator";
     try {
-        const row = input.transcript_path
-            ? transcriptMessages(input.transcript_path).at(-1)
-            : undefined;
+        const row = (transcript ??
+            (input.transcript_path ? transcriptMessages(input.transcript_path) : [])).at(-1);
         if (row?.type === "queue-operation" &&
             row.operation === "enqueue" &&
             nativeText(row.content) === input.prompt)
@@ -1206,9 +1208,7 @@ function promptRoute(input) {
             !row.isMeta &&
             nativeText(row.message.content) === input.prompt)
             return {
-                route: /^\[Request interrupted by user(?: for tool use)?\]$/.test(input.prompt ?? "")
-                    ? "interrupt"
-                    : "turn-prompt",
+                route: interruptText(input.prompt) ? "interrupt" : "turn-prompt",
                 routeSource: "transcript-user",
                 attribution: "operator",
             };
@@ -1228,9 +1228,168 @@ function promptRoute(input) {
         attribution: "unattributed",
     };
 }
+/** A native enqueue and the user row or queued-command attachment that
+ * delivers it are one submission. An enqueue can still be awaiting delivery. */
+function nativeSubmissions(matches) {
+    const submissions = [];
+    const pending = [];
+    let nextDelivery = 0;
+    for (const match of matches) {
+        const delivery = !match.enqueue && pending[nextDelivery];
+        if (delivery) {
+            delivery.deliveredAt = match.position;
+            nextDelivery++;
+            continue;
+        }
+        const submission = {
+            position: match.position,
+            deliveredAt: match.enqueue ? undefined : match.position,
+        };
+        submissions.push(submission);
+        if (match.enqueue)
+            pending.push(submission);
+    }
+    return submissions;
+}
+/** Each native session hook records its outcome after the typed prompt.
+ * The outcome can survive a torn or missing prompt receipt. */
+function missingPromptReceipts(rows) {
+    let missing = 0, sawPrompt = false;
+    for (const row of rows) {
+        if (row.typedEvent === "OperatorMessageObserved")
+            sawPrompt = true;
+        if (row.event === "UserPromptSubmit" &&
+            row.hookTiming?.kind === "session") {
+            if (!sawPrompt)
+                missing++;
+            sawPrompt = false;
+        }
+    }
+    return missing;
+}
+function openJournalPrompt(rows, readableFrom) {
+    for (let at = rows.length - 1; at >= Math.max(0, readableFrom); at--) {
+        const row = rows[at];
+        if (row.turnReset ||
+            (row.event === "Stop" &&
+                (row.finished === true || row.hookTiming || row.dispatchStopped)))
+            return;
+        if (row.typedEvent === "OperatorMessageObserved")
+            return row;
+    }
+}
+/** For matching the journal's digest, an attached image or document adds
+ * no typed words. Tool-result and meta rows are not prompt submissions. */
+function submittedText(row) {
+    let content;
+    if (row.type === "queue-operation" && row.operation === "enqueue")
+        content = row.content;
+    else if (row.type === "attachment" &&
+        row.attachment?.type === "queued_command")
+        content = row.attachment.prompt;
+    else if (row.type === "user" && row.message?.role === "user" && !row.isMeta)
+        content = row.message.content;
+    if (Array.isArray(content) &&
+        content.every((part) => part?.type === "text" ||
+            part?.type === "image" ||
+            part?.type === "document"))
+        return nativeText(content.filter((part) => part.type === "text"));
+    return nativeText(content);
+}
+function precedingPromptObservation(input, journal, readableFrom, now, receipt) {
+    if (input.hook_event_name !== "UserPromptSubmit" ||
+        !input.session_id ||
+        typeof input.prompt !== "string" ||
+        !input.transcript_path)
+        return;
+    const previous = openJournalPrompt(journal, readableFrom);
+    const occurrences = (digest) => journal.filter((row) => row.typedEvent === "OperatorMessageObserved" && row.digest === digest).length;
+    const currentDigest = textDigest(input.prompt);
+    const current = [], priorMatches = [];
+    let cursor, start, gap = -1;
+    let transcript;
+    try {
+        transcript = transcriptMessages(input.transcript_path, {
+            from(file) {
+                cursor = { dev: file.dev, ino: file.ino, position: file.size };
+                const saved = previous?.transcriptCursor;
+                if (saved?.dev === file.dev &&
+                    saved.ino === file.ino &&
+                    Number.isSafeInteger(saved.position) &&
+                    saved.position >= 0 &&
+                    saved.position <= file.size)
+                    start = saved.position;
+                return previous || readableFrom >= 0 ? (start ?? 0) : Infinity;
+            },
+            unreadable(position) {
+                gap = position;
+            },
+            row(row, position) {
+                if (row.type === "user" &&
+                    row.message?.role === "user" &&
+                    interruptText(nativeText(row.message.content)))
+                    gap = position;
+                const text = submittedText(row);
+                if (text === undefined)
+                    return;
+                const submission = {
+                    enqueue: row.type === "queue-operation",
+                    position,
+                };
+                if (text === input.prompt)
+                    current.push(submission);
+                if (previous &&
+                    start === undefined &&
+                    textDigest(text) === previous.digest)
+                    priorMatches.push(submission);
+            },
+        });
+    }
+    catch {
+        return;
+    }
+    receipt.route = promptRoute(input, transcript);
+    if (cursor) {
+        // An unfinished enqueue, or a delivery seen beyond the last interruption,
+        // identifies its native submission. When the only match was already
+        // delivered before the interruption, an earlier missing receipt could
+        // account for it. In that case this prompt starts at the hook's file extent.
+        const matches = nativeSubmissions(current);
+        const latest = matches.at(-1);
+        const possiblyMissing = latest?.deliveredAt !== undefined && latest.deliveredAt <= gap
+            ? Math.max(missingPromptReceipts(journal), readableFrom < 0 ? 0 : 1)
+            : 0;
+        const native = matches.length > occurrences(currentDigest) + possiblyMissing
+            ? latest
+            : undefined;
+        receipt.cursor = native ? { ...cursor, position: native.position } : cursor;
+    }
+    if (!previous ||
+        receipt.route.route === "interrupt" ||
+        (receipt.route.route !== "unknown" &&
+            receipt.route.attribution !== "operator"))
+        return { transcript };
+    if (gap >= 0) {
+        if (start === undefined) {
+            // An intact older journal supplies the occurrence number. An earlier torn
+            // row can erase that count. Distinct incoming words then let the latest
+            // matching submission identify the preceding prompt.
+            const matches = nativeSubmissions(priorMatches);
+            start = (previous.digest === currentDigest || readableFrom < 0
+                ? matches[occurrences(previous.digest) - 1]
+                : matches.at(-1))?.position;
+        }
+        if (start === undefined || gap >= start)
+            return { transcript };
+    }
+    return {
+        transcript,
+        line: `DotLn: at hook observation time ${now}, this session had no recorded Stop after its preceding prompt.`,
+    };
+}
 export function recordOperatorMessage(root, input, source = harnessInputHarness(input) === "copilot-cli"
     ? "copilot-prompt-hook"
-    : "claude-prompt-hook", workerNames = []) {
+    : "claude-prompt-hook", workerNames = [], receipt) {
     if (input.hook_event_name !== "UserPromptSubmit" ||
         typeof input.prompt !== "string" ||
         typeof input.session_id !== "string" ||
@@ -1262,9 +1421,10 @@ export function recordOperatorMessage(root, input, source = harnessInputHarness(
             routeSource: "dispatch-only",
             attribution: "operator",
         }
-        : promptRoute(input);
+        : (receipt?.route ?? promptRoute(input));
     record(root, input, {
         typedEvent: "OperatorMessageObserved",
+        ...(receipt?.cursor ? { transcriptCursor: receipt.cursor } : {}),
         ...observationContext(session),
         // The host's own notification and a worker's hand-back are journaled
         // under their own sources, which the intervention count leaves out and
@@ -5445,10 +5605,10 @@ function assertHarnessRuntime(config, root) {
  * its own list also holds those lines when the judgment throws. */
 export async function evaluateHarnessHook(config, input, root, boundary, 
 // WO-144: why the session's directory is not this worktree's root, if so.
-moved, advised = []) {
-    return withAdvisedStops(await judgeHarnessHook(config, input, root, boundary, moved, advised), advised);
+moved, advised = [], promptReceipt = {}) {
+    return withAdvisedStops(await judgeHarnessHook(config, input, root, boundary, moved, advised, promptReceipt), advised);
 }
-async function judgeHarnessHook(config, input, root, boundary, moved, advised) {
+async function judgeHarnessHook(config, input, root, boundary, moved, advised, promptReceipt) {
     if (config.event === "SessionStart") {
         const { snapshot, ...built } = config.runtime;
         assertHarnessRuntime({ ...config, runtime: built }, root);
@@ -5528,7 +5688,7 @@ async function judgeHarnessHook(config, input, root, boundary, moved, advised) {
     // or opaque permission classifier cannot erase a known destination refusal.
     let result;
     try {
-        result = await evaluateExistingHarnessHook(config, input, root, boundary, outsideEffect, desktop, ghRepository?.advisory, advised);
+        result = await evaluateExistingHarnessHook(config, input, root, boundary, outsideEffect, desktop, ghRepository?.advisory, advised, promptReceipt);
     }
     catch (error) {
         if (outsideDenied)
@@ -5541,7 +5701,7 @@ async function judgeHarnessHook(config, input, root, boundary, moved, advised) {
         ? result
         : (outside ?? result);
 }
-async function evaluateExistingHarnessHook(config, input, root, boundary, outsideEffect, desktop = null, ghAdvisory, advised = []) {
+async function evaluateExistingHarnessHook(config, input, root, boundary, outsideEffect, desktop = null, ghAdvisory, advised = [], promptReceipt = {}) {
     if (config.event === "SessionStart" &&
         input.hook_event_name === "SessionStart") {
         const warning = input.agent_id
@@ -5630,7 +5790,11 @@ async function evaluateExistingHarnessHook(config, input, root, boundary, outsid
         delete session.correction;
     const scope = readJson(join(harnessStateDirectory(root), "read-scope.json"), null);
     const journal = join(harnessStateDirectory(root), `${sessionKey(input)}.jsonl`);
-    const journalEntries = readJournalRows(journal);
+    // A torn first row reports zero earlier parsed rows; an intact journal reports no gap.
+    let readableFrom = -1;
+    const journalEntries = readJournalRows(journal, (rowCount) => {
+        readableFrom = rowCount;
+    });
     if (journalEntries.length || existsSync(journal)) {
         session.reads = journalEntries.flatMap((row) => row.receipts ?? []);
         session.byteReads = journalEntries.flatMap((row) => row.byteReads ?? []);
@@ -5784,8 +5948,11 @@ async function evaluateExistingHarnessHook(config, input, root, boundary, outsid
         const daily = input.hook_event_name === "UserPromptSubmit"
             ? await dailyUseLine(root)
             : undefined;
+        const now = new Date().toISOString();
+        const preceding = precedingPromptObservation(input, journalEntries, readableFrom, now, promptReceipt);
         additionalContext = [
             additionalContext,
+            preceding?.line,
             // A quality pass is requested by the prompt's own first content line,
             // the line every dispatch prefix is read from. A task notification or
             // another agent's report opens with its envelope there, so it never
@@ -5804,6 +5971,8 @@ async function evaluateExistingHarnessHook(config, input, root, boundary, outsid
                 ? OPERATOR_QUESTION_CONTEXT
                 : undefined,
             observationBoundary(root, observationScope(), {
+                now,
+                ...(preceding ? { transcript: preceding.transcript } : {}),
                 ...(input.prompt ? { prompt: input.prompt } : {}),
                 ...(input.transcript_path
                     ? { transcriptPath: input.transcript_path }
@@ -6516,6 +6685,7 @@ export async function rideHeartbeat(event, input, environment = process.env) {
 }
 export async function runHarnessHook(config, boundary, decodedInput, inputText, operatorControl) {
     const overrideExit = operatorOverrideExit(operatorControl);
+    const promptReceipt = {};
     let observed;
     let response = {};
     // An advisory that is journaled but not shown: host permissions decide it.
@@ -6579,7 +6749,7 @@ export async function runHarnessHook(config, boundary, decodedInput, inputText, 
             ? moved !== undefined
                 ? overrideAdvisory(overrideExit, "the session's directory is not this hook's worktree")
                 : recordOperatorOverride(config, input, root, boundary, overrideExit)
-            : await evaluateHarnessHook(config, input, root, boundary, moved, advised);
+            : await evaluateHarnessHook(config, input, root, boundary, moved, advised, promptReceipt);
     }
     catch (error) {
         reasonClass =
@@ -6623,7 +6793,7 @@ export async function runHarnessHook(config, boundary, decodedInput, inputText, 
                 try {
                     recordOperatorMessage(observed.root, observed.input, harnessInputHarness(observed.input) === "copilot-cli"
                         ? "copilot-prompt-hook"
-                        : "claude-prompt-hook", config.workerNames);
+                        : "claude-prompt-hook", config.workerNames, promptReceipt);
                 }
                 catch {
                     // Journaling failure cannot withhold the operator's prompt.
@@ -6659,6 +6829,12 @@ export async function runHarnessHook(config, boundary, decodedInput, inputText, 
                                     : {}),
                             },
                         }
+                        : {}),
+                    ...(input.hook_event_name === "SessionStart" &&
+                        (input.source === "startup" ||
+                            input.source === "resume" ||
+                            input.source === "clear")
+                        ? { turnReset: true }
                         : {}),
                     hookTiming: {
                         kind: config.kind,

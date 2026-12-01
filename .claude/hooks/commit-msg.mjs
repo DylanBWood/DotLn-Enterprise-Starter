@@ -1,6 +1,6 @@
 // Origin: {"ids":["no-attribution"],"loadoutId":"contributor","semanticHash":"fnv1a64:fdd350480c3d6b33"}
-const { runCommitMessageHook } = await import("../../.runtime/harness/eedbc2e8f79e3a50/packages/skeleton/dist/src/harness-host.js");
-const { feedbackBoundary } = await import("../../.runtime/harness/eedbc2e8f79e3a50/packages/skeleton/dist/src/feedback-boundary.js");
+const { runCommitMessageHook } = await import("../../.runtime/harness/3d832095b1d65fb9/packages/skeleton/dist/src/harness-host.js");
+const { feedbackBoundary } = await import("../../.runtime/harness/3d832095b1d65fb9/packages/skeleton/dist/src/feedback-boundary.js");
 await runCommitMessageHook({
   "compilerPackageVersion": "0.45.0",
   "runtime": {
@@ -37,7 +37,7 @@ await runCommitMessageHook({
       },
       {
         "path": "packages/skeleton/dist/src/harness-host.js",
-        "hash": "fnv1a64:364e3d8bddd70c93"
+        "hash": "fnv1a64:df6db36e9af254cb"
       },
       {
         "path": "packages/skeleton/dist/src/subagent-budget.js",
@@ -45,7 +45,7 @@ await runCommitMessageHook({
       },
       {
         "path": "packages/skeleton/dist/src/observed-facts.js",
-        "hash": "fnv1a64:031c54004cffc0e2"
+        "hash": "fnv1a64:c0d9809d7c4f4d76"
       },
       {
         "path": "packages/skeleton/dist/src/correction-observation.mjs",
@@ -176,7 +176,7 @@ await runCommitMessageHook({
         "hash": "fnv1a64:648734592818b19e"
       }
     ],
-    "snapshot": ".runtime/harness/eedbc2e8f79e3a50"
+    "snapshot": ".runtime/harness/3d832095b1d65fb9"
   },
   "stops": {
     "contribution-signoff": "advise",

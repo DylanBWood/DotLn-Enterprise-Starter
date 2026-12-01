@@ -3,6 +3,7 @@ import { type AuthorityEnvelope, type CompiledFeedback, type CorrectionState, ty
 import { gateTreeHash } from "./gate-evidence.mjs";
 import { type FeedbackBoundaryRequest, type feedbackBoundary } from "./feedback-boundary.js";
 import { type KitHost, type UseAdmission } from "./subagent-budget.js";
+import { transcriptMessages } from "./observed-facts.js";
 export { HARNESS_HOST_VERSION } from "./version.js";
 type HostHookEvent = HarnessEvent | "SessionStart" | "PermissionDenied" | "PostToolUseFailure" | "SubagentStop";
 export interface HarnessInput {
@@ -18,6 +19,7 @@ export interface HarnessInput {
     readonly tool_response?: Record<string, unknown>;
     readonly prompt?: string;
     readonly reason?: string;
+    readonly source?: unknown;
     readonly effort?: {
         readonly level?: string;
     };
@@ -261,7 +263,21 @@ export declare function harnessControl(root: string, workOrder?: string): Contro
  * boundary on the tool path either, so the dispatch takes none.
  */
 export declare function dispatchAdmissionPolicy(root: string): CompiledFeedback | null;
-export declare function recordOperatorMessage(root: string, input: HarnessInput, source?: string, workerNames?: readonly string[]): void;
+declare function promptRoute(input: HarnessInput, transcript?: ReturnType<typeof transcriptMessages>): {
+    route: string;
+    routeSource: string;
+    attribution: string;
+};
+type PromptCursor = {
+    dev: number;
+    ino: number;
+    position: number;
+};
+type PromptReceipt = {
+    route?: ReturnType<typeof promptRoute>;
+    cursor?: PromptCursor;
+};
+export declare function recordOperatorMessage(root: string, input: HarnessInput, source?: string, workerNames?: readonly string[], receipt?: PromptReceipt): void;
 /** Codex exposes dispatches here, not a prompt hook or mid-turn inbox. */
 export declare function recordCodexDispatch(root: string, sessionId: string, action: string, workOrder?: string): void;
 interface ProcessRow {
@@ -1084,7 +1100,7 @@ export declare function grantedSessionRoot(path: string, prefix: string): {
  * root gives it; the lines of those that advised are collected in `advised`
  * and joined to the response the call goes on with. A caller that passes
  * its own list also holds those lines when the judgment throws. */
-export declare function evaluateHarnessHook(config: HookConfig, input: HarnessInput, root: string, boundary: typeof feedbackBoundary, moved?: unknown, advised?: AdvisedStops): Promise<Record<string, unknown>>;
+export declare function evaluateHarnessHook(config: HookConfig, input: HarnessInput, root: string, boundary: typeof feedbackBoundary, moved?: unknown, advised?: AdvisedStops, promptReceipt?: PromptReceipt): Promise<Record<string, unknown>>;
 /** The presence heartbeat of a target worktree, whose bundle holds no
  * observer hook: its permission hook records it, after its decision is
  * written, so that a heartbeat that fails or is slow changes nothing the hook

@@ -1,3 +1,4 @@
+import { type Stats } from "node:fs";
 type Row = Record<string, any>;
 export interface ObservationScope {
     sessionKey: string;
@@ -58,13 +59,21 @@ export declare function scanHedges(text: string, facts: ReturnType<typeof observ
     source: string;
     units: string[];
 }[];
-export declare function transcriptMessages(path: string): Row[];
+interface TranscriptInspection {
+    /** Byte position from which even a large record must be judged. */
+    from: (file: Stats) => number;
+    row: (row: Row, position: number) => void;
+    unreadable: (position: number) => void;
+}
+export declare function transcriptMessages(path: string, inspection?: TranscriptInspection): Row[];
 export declare function scanMessage(root: string, scope: ObservationScope, text: string, identity: string, now: string): void;
 export declare function deliverHedgeAdvisories(root: string, scope: ObservationScope): string;
 export declare function observeTypedCorrection(root: string, scope: ObservationScope, prompt: string, eventId?: string): void;
 /** All failures are informational. Stop never returns a blocking decision. */
 export declare function observationBoundary(root: string, scope: ObservationScope, options?: {
     transcriptPath?: string;
+    /** Rows already read from the explicit path at this prompt boundary. */
+    transcript?: Row[];
     prompt?: string;
     stop?: boolean;
     reentry?: boolean;
