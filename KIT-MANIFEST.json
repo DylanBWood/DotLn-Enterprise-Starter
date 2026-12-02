@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "commit": "01da6a1ad51005a64e5fb4701fbccbac8a1d9be7",
-  "tag": "v1.9.0",
+  "commit": "af7ecf073496839f9328a0997e7ba2a5f4053ed2",
+  "tag": "v1.9.1",
   "files": [
     {
       "path": ".claude/agents/dotln-executor.md",
@@ -133,7 +133,7 @@
     },
     {
       "path": "UPSTREAM.md",
-      "sha256": "cf833c72d9591dbc9c0f83e254caafc03e3240f2749dce750a9fa56435c8cff6"
+      "sha256": "e43788fc21fd9ce4a802b8304b8eb4c1e7db69612bc53ed14fe1f8326b055c9f"
     },
     {
       "path": "corpus/fixtures/ids/command-id-vectors.jsonl",
@@ -173,11 +173,11 @@
     },
     {
       "path": "docs/KIT.md",
-      "sha256": "5e484525f7c0aa798df1b15ed315f8e637c629ad7e5d383dc93c3288942bb285"
+      "sha256": "61c6fa28699c982b361b0eacba0bd99317b13083bd1b61764765929d751d71f3"
     },
     {
       "path": "docs/OPERATOR.md",
-      "sha256": "26dfec4d828fce30491cfdf8eff043424fc4802cd8b31c85e688527a43735798"
+      "sha256": "96b181df4a2ddd814176afa9cbdd4b24745153aeba5eb31e670213e0458a295e"
     },
     {
       "path": "docs/PLAYBOOK.md",
@@ -3081,7 +3081,7 @@
     },
     {
       "path": "scripts/launchpad.mjs",
-      "sha256": "d8de9c6bea3317a8e2ef1e745ef0d4cf9fce3460be975485ad757f36140153cc"
+      "sha256": "2c52a22154408f819fad10e550ad61045d61d767b6dea2cfcf87897d1b596a35"
     },
     {
       "path": "scripts/lib/adjacent-queue.mjs",
@@ -3441,7 +3441,7 @@
     },
     {
       "path": "scripts/lib/launchpad-fixture.mjs",
-      "sha256": "8a92dbe2ac59142ea458e904dcf21e206c3c710b5f4ec58245f56e2b8a3dd1f3"
+      "sha256": "7dd1b294412ff0cf0c621d1fc1afeba0e9f1c6202ead1d253497bde9000ce25f"
     },
     {
       "path": "scripts/lib/launchpad-publish.mjs",
@@ -3637,7 +3637,7 @@
     },
     {
       "path": "scripts/lib/release-preparation.mjs",
-      "sha256": "46a4535d77c6bb63c2f44d7856d073393f794bc9faa404735b77a7be20164024"
+      "sha256": "608b47a10185ea8d752b217836be55a58898102cd97e371ce80c442908c2a8e6"
     },
     {
       "path": "scripts/lib/release-records.mjs",
@@ -3977,7 +3977,7 @@
     },
     {
       "path": "scripts/refute-plan.mjs",
-      "sha256": "56c0021ab50016deb39f53cab02a5a6908597ab0028e4d773db7aa0dd9da7eb4"
+      "sha256": "36838837555a031f5be33f28dc2c90896ed4110f1b496f2cf22cc1ab4904ea8d"
     },
     {
       "path": "scripts/release-fixtures.mjs",
@@ -4201,7 +4201,7 @@
     },
     {
       "path": "scripts/test-launchpad-export.mjs",
-      "sha256": "85666af618a04ffd198f052ddd9c7175b00a30492967986de744f5feb84d33fd"
+      "sha256": "9c182341769e9d37723af50fe7539aa77e0f97f707710cc6e44210c79ac82904"
     },
     {
       "path": "scripts/test-launchpad-planning.fixture-inputs.json",
@@ -4217,7 +4217,7 @@
     },
     {
       "path": "scripts/test-launchpad-update.mjs",
-      "sha256": "a6c3b28d0217231056800e0ca538d5e812f8f0e33c2f79267beb38b44ea1ee7f"
+      "sha256": "8924314ff9f90a9cfda48cf8223ac265c1bd54eb2d5132a9e9fcfd02a308d8d8"
     },
     {
       "path": "scripts/test-launchpad.mjs",
@@ -4277,7 +4277,7 @@
     },
     {
       "path": "scripts/test-process-debt.mjs",
-      "sha256": "bc1651f6f2321f7e8aace630f4192e19065986637fa5c392c50372d0542781e9"
+      "sha256": "ecb44554bc0e8011fb4dc7c36bf865caa6bf684e7fe649091ad61dca38973687"
     },
     {
       "path": "scripts/test-publication.sh",
@@ -4301,7 +4301,7 @@
     },
     {
       "path": "scripts/test-release-preparation.mjs",
-      "sha256": "43f4bce8115099ed7f33d4417e61500e0f9152bb5d25c830256d585f3334fea8"
+      "sha256": "f241834e84bcdcbd5a1836e18789d69dc76ff7814f8cb4349430fa4a31e610d6"
     },
     {
       "path": "scripts/test-release.sh",
