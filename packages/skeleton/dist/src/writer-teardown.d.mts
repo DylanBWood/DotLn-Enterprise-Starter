@@ -39,3 +39,6 @@ export declare function withWriterReservationLock<T>(root: string, operation: ()
  * the existing writer protocol. @param {string} root
  */
 export declare function writerTeardownBlocker(root: string): "writer reservation (not proven released)" | "writer reservation unreadable" | null;
+/** Check a local writer lane under the worktree's exclusive transition lock.
+ * @param {string} directory */
+export declare function writerDirectoryBlocker(directory: string): "writer reservation (not proven released)" | "writer reservation unreadable" | null;

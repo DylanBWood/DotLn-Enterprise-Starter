@@ -166,6 +166,7 @@ interface HookConfig {
         readonly boundaryContract: "feedback-v1";
         readonly snapshot?: string;
         readonly targetId?: string;
+        readonly installationState?: string;
         readonly files?: readonly {
             readonly path: string;
             readonly hash: string;
@@ -330,10 +331,11 @@ export declare function releaseStoppedDispatch(root: string, sessionId: string, 
     readonly held: boolean;
     readonly released: boolean;
 };
-/** A command aimed at a sibling worktree uses that worktree's writer lock.
- * An existing reservation of this session survives the command; a temporary
- * command reservation is released even when integration needs continuation. */
-export declare function withHarnessCommandWriter<T>(root: string, sessionId: string, operation: () => Promise<T>): Promise<T>;
+export declare class HarnessWriterOccupied extends Error {
+}
+/** Hold the writer in the same state lane as the worktree's sessions. An
+ * existing reservation of this session survives the command. */
+export declare function withHarnessCommandWriter<T>(root: string, sessionId: string, operation: () => T | Promise<T>, launchpad?: string): Promise<T>;
 export declare const harnessSubject: typeof gateTreeHash;
 /** The span within which a file's times cannot tell two writes apart: the
  * coarsest timestamp of a file system the kit runs on (two seconds), which
@@ -1122,6 +1124,7 @@ export declare function releaseHarnessWriter(root: string, input: HarnessInput):
 export declare function pruneCompletedHarnessSession(root: string, sessionId: string, { dispatchEnded }?: {
     dispatchEnded?: boolean;
 }): string;
+export declare function targetWriterDirectory(root: string, launchpad: string): string;
 /** The writer identity a phase session holds, for a driver comparing holders. */
 export declare const phaseActor: (sessionId: string) => string;
 export declare function phaseWriterView(root: string, launchpad: string): HarnessWriterView;
