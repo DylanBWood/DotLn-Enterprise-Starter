@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { appendFileSync, closeSync, existsSync, fstatSync, lstatSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, } from "node:fs";
 import { join } from "node:path";
 import { readJournalRows } from "./dispatch-journal.mjs";
-import { readGateChecks } from "./gate-evidence.mjs";
+import { readGateChecks, readGateChecksSince } from "./gate-evidence.mjs";
 import { sessionTranscript, usageSessionKey } from "./usage-observation.mjs";
 const digest = (value) => createHash("sha256").update(value).digest("hex");
 const directory = (root) => join(root, "docs/control/local/harness");
@@ -133,8 +133,11 @@ export function observedFacts(root, scope, now = new Date().toISOString()) {
         row.workOrder === scope.workOrder &&
         (!scope.startedAt || row.startedAt === scope.startedAt))
         .at(-1);
-    const gates = readGateChecks(root).filter((row) => row.workOrder === scope.workOrder &&
-        (!scope.startedAt || row.recordedAt >= scope.startedAt));
+    const gateRows = scope.gatesSince
+        ? readGateChecksSince(root, scope.gatesSince)
+        : readGateChecks(root);
+    const since = scope.gatesSince ?? scope.startedAt;
+    const gates = gateRows.filter((row) => row.workOrder === scope.workOrder && (!since || row.recordedAt >= since));
     const labelled = [...tasks.values()].map((task, index) => ({
         ...task,
         label: `task ${index + 1}`,

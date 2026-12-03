@@ -212,6 +212,11 @@ export declare function gateCodeIdentity(root: string, revision?: string): strin
 export declare const gateCacheRows = 256;
 /** @param {string} root @param {string} [treeHash] @returns {GateCheck[]} */
 export declare function readGateChecks(root: string, treeHash?: string): GateCheck[];
+/** Read files that could contain a row recorded since the bound. The writer
+ * stamps a row before writing it. Allow for file systems that round a write
+ * time down by up to two seconds. Callers select individual rows by time.
+ * @param {string} root @param {string} since @returns {GateCheck[]} */
+export declare function readGateChecksSince(root: string, since: string): GateCheck[];
 /** @param {string} root @param {GateCheck[]} additions
  * @param {{sourceRoot?: string}} [options] */
 export declare function recordGateChecks(root: string, additions: GateCheck[], { sourceRoot }?: {

@@ -5,6 +5,7 @@ export interface ObservationScope {
     workOrder: string | null;
     phase: string;
     startedAt?: string;
+    gatesSince?: string;
     usageKey?: string;
 }
 export declare const journalRows: (root: string, scope: ObservationScope) => Row[];

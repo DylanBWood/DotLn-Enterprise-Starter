@@ -4935,6 +4935,16 @@ and generated evidence, including fixtures, manifests and installed guidance.
   read the journal or the transcript after that prompt. The operator's send
   time, whether a turn was running, and what either party had seen remain
   unknown. [Decision](../../UPSTREAM.md#upstream-pointers)
+- **Gate durations at a prompt or Stop.** To report this session's gates,
+  the hook selects rows for its work order from the dispatch start onward.
+  Before dispatch it uses the first journal entry, or the observation time
+  for an empty journal. It opens gate files whose modification times could
+  cover that interval, allowing two seconds for rounding, then checks each
+  row's recorded time. A damaged eligible file makes the session facts
+  unavailable. A dispatched Stop can also consult earlier evidence to check
+  completion at the current code identity and count runs across a resumed
+  phase. [Session facts](../../UPSTREAM.md#upstream-pointers)
+  [Completion and accounting](../../UPSTREAM.md#upstream-pointers)
 - **Never guess — observed facts and advisory measurement (WO-141).** The
   briefing, Claude prompt context and Stop advisory print the clock, journaled
   background dispatch times with last observed state and elapsed time, gate
