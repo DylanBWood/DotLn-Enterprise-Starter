@@ -17,7 +17,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep, } from "no
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { text as streamText } from "node:stream/consumers";
 import { TARGET_PUBLICATION_EFFECTS, targetPublicationRefusal, } from "./target-publication-policy.js";
-import { applyFeedbackCorrection, compileFeedbackUnits, COMPILER_PACKAGE_VERSION, fnv1a64, canonicalStringify, showHarnessAdvisory, harnessPromptIntent, harnessPromptLine, operatorMessageClass, harnessSessionPhase, OPERATOR_QUESTION_CONTEXT, assertOutsideWriteGrants, outsideWriteEffect, } from "@dotln/compiler";
+import { applyFeedbackCorrection, compileFeedbackUnits, COMPILER_PACKAGE_VERSION, fnv1a64, canonicalStringify, showHarnessAdvisory, harnessPromptIntent, harnessPromptLine, operatorMessageClass, harnessSessionPhase, OPERATOR_ANSWER_CONTEXT, assertOutsideWriteGrants, outsideWriteEffect, } from "@dotln/compiler";
 import { harnessAuthorization } from "./reactor.js";
 import { personalFeedbackUnits } from "./loadouts/feedback.js";
 import { qualityPassGuidance } from "./document-quality.js";
@@ -1075,15 +1075,6 @@ const record = (root, input, value) => {
             : {}),
         ...value,
     }) + "\n", { mode: 0o600 });
-};
-/** An operator message with no control prefix that ends in a question mark;
- * the host's notification and a worker's hand-back are never the operator's
- * question, whatever their last character. */
-const unprefixedQuestion = (prompt) => {
-    if (agentHandback(prompt) || terminalTaskNotification(prompt))
-        return false;
-    const message = operatorMessageClass(prompt);
-    return message.prefix === null && message.class === "question";
 };
 const observationPhase = (session) => harnessSessionPhase(session);
 function hookObservationScope(root, key, session, now, journal) {
@@ -5959,6 +5950,9 @@ async function evaluateExistingHarnessHook(config, input, root, boundary, outsid
         additionalContext = [
             additionalContext,
             preceding?.line,
+            preceding?.line && !config.unequippedRules?.includes("question-pathways")
+                ? OPERATOR_ANSWER_CONTEXT
+                : undefined,
             // A quality pass is requested by the prompt's own first content line,
             // the line every dispatch prefix is read from. A task notification or
             // another agent's report opens with its envelope there, so it never
@@ -5967,18 +5961,14 @@ async function evaluateExistingHarnessHook(config, input, root, boundary, outsid
                 harnessPromptLine(input.prompt).text.startsWith("quality pass:")
                 ? qualityPassGuidance
                 : undefined,
-            // An unprefixed message that ends in a question mark is answered and
-            // changes nothing by itself; a request inside it is still a request.
-            // The context is the question rule's own; a build that leaves the
-            // rule out of its roots gives none.
-            input.hook_event_name === "UserPromptSubmit" &&
-                !config.unequippedRules?.includes("question-pathways") &&
-                unprefixedQuestion(input.prompt)
-                ? OPERATOR_QUESTION_CONTEXT
-                : undefined,
             observationBoundary(root, observationScope(now), {
                 now,
-                ...(preceding ? { transcript: preceding.transcript } : {}),
+                ...(preceding
+                    ? {
+                        transcript: preceding.transcript,
+                        openPrompt: Boolean(preceding.line),
+                    }
+                    : {}),
                 ...(input.prompt ? { prompt: input.prompt } : {}),
                 ...(input.transcript_path
                     ? { transcriptPath: input.transcript_path }

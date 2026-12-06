@@ -47,12 +47,14 @@ export type RuleLayer = "platform" | "author";
  * role, kept or left out, is a cell of the rule-by-role table, which an
  * order that adds or edits a record changes with it (WO-276, Part F). A
  * rule is never reworded for one role. `also` names what carries the rule
- * besides the role's text. */
+ * besides the role's text. Optional guidance occupies the next procedure
+ * line and follows the same build election. */
 export interface SharedRule {
     readonly id: string;
     readonly layer: RuleLayer;
     readonly roles: readonly SharedRuleRole[];
     readonly text: string;
+    readonly guidance?: string;
     readonly also?: string;
 }
 export declare const browserVerificationGuidance = "Browser verification uses a browser the session launches: inspect structured state, then the DOM and accessibility tree through the Playwright MCP snapshot, then network and event data, then take a screenshot and read it as an image, or use the project's own browser tests; desktop control (the operator's screen, clicks and typing outside that browser) and the operator's own browser sessions (Claude in Chrome or the desktop app's browser pane) are refused unless dotln.config.json elects features.desktop-control (off by default) and the operator explicitly requests their use in this session.";

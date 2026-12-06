@@ -702,6 +702,11 @@ export function observationBoundary(root, scope, options = {}) {
         catch {
             /* Optional reconstruction must not hide already journaled facts. */
         }
+        if (options.openPrompt) {
+            return [options.daily, deliverHedgeAdvisories(root, scope)]
+                .filter(Boolean)
+                .join("\n");
+        }
         // Capture facts before acknowledging delivery; a broken optional source must
         // not consume pending corrections without displaying them.
         let factsText;
@@ -771,6 +776,8 @@ export function observationBoundary(root, scope, options = {}) {
             .join("\n");
     }
     catch {
+        if (options.openPrompt)
+            return options.daily ?? "";
         return "Observed facts: unknown (session-observation-unavailable); advisory only, no turn held.";
     }
 }

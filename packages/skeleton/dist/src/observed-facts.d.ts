@@ -75,6 +75,8 @@ export declare function observationBoundary(root: string, scope: ObservationScop
     transcriptPath?: string;
     /** Rows already read from the explicit path at this prompt boundary. */
     transcript?: Row[];
+    /** A message arriving during work keeps pending advisories and daily use. */
+    openPrompt?: boolean;
     prompt?: string;
     stop?: boolean;
     reentry?: boolean;
