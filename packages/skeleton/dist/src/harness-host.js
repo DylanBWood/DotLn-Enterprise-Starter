@@ -246,7 +246,7 @@ export function reviewWorkerGate(input, tools = harnessToolEffects) {
 const workerGateRefusal = (gate) => `DOTLN_WORKER_GATE_REFUSED: a review or refutation worker never starts a test-runner gate (${gate}); probe one test with node scripts/harness.mjs bounded -- node --test --test-name-pattern <name> <suite file>. A gate holds the worktree's live-gate refusal against the session that launched you for its whole run, and that session owns the gate.`;
 /** The worker a kit command launches, by its literal words: the change
  * review helper (`npm run worker -- review`, `node scripts/worker.mjs
- * review`, `node --run worker -- review`) launches one, on the host `--host` names; a `--dry-run` launches
+ * review`, `node --run worker -- review`) launches one, on the host `--host` names; a preview or preparation launches
  * none. npm's own flags are read past wherever npm takes them (before the
  * verb, before the script's name, between it and the separator), the first
  * separator ends them wherever it stands, and its aliases of `run` are read
@@ -277,7 +277,9 @@ export function kitWorkerLaunch(command) {
             return (packageScriptArgReadings(form, "worker") ??
                 (ran ? [ran] : direct ? [direct] : []));
         })
-            .find((args) => args[0] === "review" && !args.includes("--dry-run"));
+            .find((args) => args[0] === "review" &&
+            !args.includes("--dry-run") &&
+            !args.includes("--prepare"));
         if (!rest)
             continue;
         // The helper keeps the last --host it is given.

@@ -58,14 +58,70 @@ export interface ChangeReviewRecheck {
     readonly outcome: "held" | "not-held";
     readonly note: string;
 }
+export interface ReviewItem {
+    readonly id: string;
+    readonly disposition: "acted on" | "reviewed" | "missing" | "deferred";
+    readonly location: string;
+    readonly note: string;
+}
+export interface ConsumerTrace {
+    readonly consumer: string;
+    readonly contract: string;
+    readonly command: string;
+    readonly observation: string;
+}
+export interface RecutReference {
+    readonly id: string;
+    readonly digest: string;
+    readonly completionId: string;
+    readonly completionDigest: string;
+}
+export interface RecutAssignment {
+    readonly key: string;
+    readonly criterion: string | null;
+    readonly reports: readonly RecutReference[];
+}
+type PlannerRound = {
+    readonly id: string;
+    readonly digest: string;
+};
+export interface RecutRequest {
+    readonly role: "planner" | "refuter";
+    readonly activation: string;
+    readonly filedRevision: string;
+    readonly filedDigest: string;
+    readonly assignments: readonly RecutAssignment[];
+    readonly priorRound?: PlannerRound;
+}
+type RecutAnswer = RecutAssignment & ({
+    readonly role: "planner";
+    readonly decision: "stands";
+    readonly repair: string;
+} | {
+    readonly role: "planner";
+    readonly decision: "re-evidence";
+    readonly replacement: string;
+    readonly retiredEvidence: string;
+    readonly ownerCut: {
+        readonly revision: string;
+        readonly passage: string;
+    } | null;
+} | {
+    readonly role: "refuter";
+    readonly priorRound: PlannerRound;
+    readonly judgment: "admit" | "return";
+    readonly reason: string;
+});
 export interface ChangeReviewResult {
-    readonly schemaVersion: 1;
+    readonly schemaVersion: 2;
+    readonly requestId: string;
     readonly findings: readonly ChangeReviewFinding[];
     readonly rechecks: readonly ChangeReviewRecheck[];
-    /** Repository-relative paths the worker actually read. */
     readonly filesRead: readonly string[];
-    /** The worker's own account, in Markdown, of what it read and found. */
     readonly report: string;
+    readonly items: readonly ReviewItem[];
+    readonly tracedConsumers: readonly ConsumerTrace[];
+    readonly recut?: readonly RecutAnswer[];
 }
 export interface ChangeReviewRequest {
     readonly kind: "change-review";
@@ -86,11 +142,19 @@ export interface ChangeReviewRequest {
         readonly subject: string;
         /** The earlier findings a recheck confirms or refutes. */
         readonly priorFindingIds: readonly string[];
+        readonly requestId: string;
+        readonly items: readonly {
+            readonly id: string;
+            readonly display: string;
+            readonly captureSha256: string;
+        }[];
+        readonly consumerIds: readonly string[];
+        readonly recut?: RecutRequest;
     };
     /** The canonical brief the helper rendered from the role text. */
     readonly brief: string;
     readonly profile: {
-        readonly profileId: "change-review-v1";
+        readonly profileId: "change-review-v2";
         readonly modelTools: readonly string[];
     };
 }
@@ -100,11 +164,21 @@ export declare const isChangeReviewRequest: (request: {
     readonly command: unknown;
 }) => request is ChangeReviewRequest;
 export declare function validateChangeReviewRequest(request: ChangeReviewRequest): void;
-/** The closed shape every change review returns, strict enough for Codex's
- * output schema: every property is required and an absent value is null. */
-export declare function changeReviewResultSchema(): object;
+/** Both providers declare the closed result of the assignment they actually launch. */
+export declare function changeReviewResultSchema(request: Pick<ChangeReviewRequest, "review">): {
+    type: string;
+    properties: Record<string, object>;
+    required: string[];
+    additionalProperties: boolean;
+};
 /** The prompt is the helper's canonical brief, the budget the worker keeps
  * itself within, and the output contract. */
 export declare function changeReviewPrompt(request: ChangeReviewRequest): string;
-/** Bind a return to the closed shape and to this request's earlier findings. */
-export declare function validateChangeReviewResult(value: unknown, request: ChangeReviewRequest): ChangeReviewResult;
+/** JSON.parse checks the complete value. Its object representation loses an
+ * earlier member with the same name, so inspect member tokens before using it. */
+export declare function parseChangeReviewJson(text: string): unknown;
+export declare function changeReviewInstructions(review: ChangeReviewRequest["review"]): string;
+export declare function validateRecutRequest(recut: RecutRequest): void;
+/** Bind a whole result to its request and verify the coverage of every assignment. */
+export declare function validateChangeReviewResult(value: unknown, request: Pick<ChangeReviewRequest, "review">): ChangeReviewResult;
+export {};

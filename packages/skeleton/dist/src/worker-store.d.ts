@@ -17,6 +17,10 @@ export declare class WorkerStore {
     acquire(preflight?: () => void): void;
     release(): void;
     append: (event: Event) => void;
+    /** Publish an immutable review binding or acceptance under the same writer
+     * lock as the store's other results. An interrupted unpublished temporary
+     * file cannot occupy the address of the accepted value. */
+    saveReviewRecord(name: string, value: unknown): void;
     saveResult<R extends StoredRequest>(request: R, result: TransportResultFor<R>): void;
     loadResult<R extends StoredRequest>(request: R): TransportResultFor<R> | undefined;
     private resultPath;

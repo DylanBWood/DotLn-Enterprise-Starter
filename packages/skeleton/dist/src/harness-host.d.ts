@@ -64,7 +64,7 @@ export interface HarnessCheck {
 export declare function reviewWorkerGate(input: HarnessInput, tools?: HookConfig["tools"]): string | null;
 /** The worker a kit command launches, by its literal words: the change
  * review helper (`npm run worker -- review`, `node scripts/worker.mjs
- * review`, `node --run worker -- review`) launches one, on the host `--host` names; a `--dry-run` launches
+ * review`, `node --run worker -- review`) launches one, on the host `--host` names; a preview or preparation launches
  * none. npm's own flags are read past wherever npm takes them (before the
  * verb, before the script's name, between it and the separator), the first
  * separator ends them wherever it stands, and its aliases of `run` are read

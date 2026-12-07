@@ -11,7 +11,7 @@ import { PLAN_REFUTATION_LIMITS } from "./plan-refutation-protocol.js";
 import { VERTICAL_JUDGMENT_LIMITS, isVerticalJudgmentRequest, } from "./vertical-judgment-protocol.js";
 import { MISSION_CHECK_LIMITS, isMissionCheckRequest, } from "./mission-check-protocol.js";
 import { ENTROPY_REFUTATION_LIMITS, ENTROPY_REVIEW_LIMITS, isEntropyRefutationRequest, isEntropyRequest, isEntropyReviewRequest, } from "./entropy-review-protocol.js";
-import { CHANGE_REVIEW_LAST_MESSAGE, CHANGE_REVIEW_LIMITS, CHANGE_REVIEW_SHELL, isChangeReviewRequest, } from "./change-review-protocol.js";
+import { CHANGE_REVIEW_LAST_MESSAGE, CHANGE_REVIEW_LIMITS, CHANGE_REVIEW_SHELL, isChangeReviewRequest, parseChangeReviewJson, } from "./change-review-protocol.js";
 import { decodeUsageSource, usageObservation } from "./usage-observation.mjs";
 import { WorkerFailure, isWriterRequest, parseWriterResult, normalizeWorkerEffort, WORKER_TIMEOUT_MS, } from "./worker-protocol.js";
 import { FEEDBACK_VERIFIER_LIMITS, parseTransportResult, validateTransportRequest, transportPrompt, transportResultSchema, isEvidenceRequest, isPlanRequest, } from "./verification-protocol.js";
@@ -1047,8 +1047,9 @@ function decodeResult(name, output, request, before) {
     // The entropy capture lane sits outside the frozen copy so a retained
     // return never counts as a scratch delta; a review worker's sits outside
     // the checkout it reviews for the same reason.
-    if (isEntropyRequest(request) || isChangeReviewRequest(request)) {
+    if (isEntropyRequest(request) || isChangeReviewRequest(request))
         mkdirSync(request.capture, { recursive: true, mode: 0o700 });
+    if (isEntropyRequest(request)) {
         writeFileSync(join(request.capture, "wire.jsonl"), output.stdout, {
             mode: 0o600,
         });
@@ -1090,7 +1091,9 @@ function decodeResult(name, output, request, before) {
     let parsePhase = "wire-json";
     try {
         if (name === "claude-cli-print") {
-            const result = JSON.parse(output.stdout);
+            const result = (isChangeReviewRequest(request)
+                ? parseChangeReviewJson(output.stdout)
+                : JSON.parse(output.stdout));
             if (result.type !== "result" ||
                 result.subtype !== "success" ||
                 result.is_error === true)
@@ -1102,7 +1105,23 @@ function decodeResult(name, output, request, before) {
                         mode: 0o600,
                     });
             }
-            if (isEntropyRequest(request) || isChangeReviewRequest(request)) {
+            if (isChangeReviewRequest(request)) {
+                // Only the designated value and provider accounting belong to a review.
+                const usage = result;
+                const models = usage.modelUsage && typeof usage.modelUsage === "object"
+                    ? Object.keys(usage.modelUsage).filter((id) => /^[a-z0-9][a-z0-9.:-]{0,99}$/iu.test(id))
+                    : [];
+                writeFileSync(join(request.capture, "wire.jsonl"), JSON.stringify({
+                    total_cost_usd: typeof usage.total_cost_usd === "number"
+                        ? usage.total_cost_usd
+                        : null,
+                    num_turns: typeof usage.num_turns === "number" ? usage.num_turns : null,
+                    modelUsage: Object.fromEntries(models.map((id) => [id, {}])),
+                }), { mode: 0o600 });
+                if (result.structured_output !== undefined)
+                    writeFileSync(join(request.capture, "result.json"), JSON.stringify(result.structured_output) + "\n", { mode: 0o600 });
+            }
+            if (isEntropyRequest(request)) {
                 writeFileSync(join(request.capture, "result.json"), JSON.stringify(result.structured_output ?? null) + "\n", { mode: 0o600 });
                 writeFileSync(join(request.capture, "statement.txt"), typeof result.result === "string" ? result.result : "", { mode: 0o600 });
             }
@@ -1116,20 +1135,18 @@ function decodeResult(name, output, request, before) {
             !events.some((event) => event.type === "turn.completed"))
             throw new WorkerFailure("transport-failed");
         const messages = events.filter((event) => event.type === "item.completed" && event.item?.type === "agent_message");
-        // A change review's final message has its own file, so it holds whatever
-        // the stream's kept tail lost; the stream's last message stands in when
-        // the file is absent.
-        const text = (isChangeReviewRequest(request)
+        const review = isChangeReviewRequest(request);
+        const text = review
             ? lastMessageFile(request.capture)
-            : undefined) ?? messages.at(-1)?.item?.text;
+            : messages.at(-1)?.item?.text;
         if (typeof text !== "string")
-            throw new WorkerFailure("invalid-result", "final-message-absent");
+            throw new WorkerFailure("invalid-result", review ? "final output absent" : "final-message-absent");
         parsePhase = "final-message-json";
         if (isPlanRequest(request) || isVerticalJudgmentRequest(request)) {
             writeFileSync(join(request.cwd, "result.json"), text, { mode: 0o600 });
             writeFileSync(join(request.cwd, "statement.txt"), text, { mode: 0o600 });
         }
-        if (isEntropyRequest(request) || isChangeReviewRequest(request)) {
+        if (isEntropyRequest(request)) {
             writeFileSync(join(request.capture, "result.json"), text, {
                 mode: 0o600,
             });
@@ -1137,7 +1154,7 @@ function decodeResult(name, output, request, before) {
                 mode: 0o600,
             });
         }
-        return parseTransportResult(JSON.parse(text), request);
+        return parseTransportResult(review ? parseChangeReviewJson(text) : JSON.parse(text), request);
     }
     catch (error) {
         if (error instanceof WorkerFailure)

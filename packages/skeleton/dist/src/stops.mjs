@@ -138,6 +138,7 @@ export const STOPS = Object.freeze([
     row("gate-meta", "record", "the decisions index, the follow-up register and the features page kept current", `${GATE}'s meta row`, ["S131"]),
     row("gate-plan", "record", "the planning record: a pass with its receipt, bound to the current subject", `${GATE}'s plan row`, ["S132", "S133"]),
     row("gate-reader-profiles", "record", "reader profiles whose choices, anchors and hashes agree", `${GATE}'s reader-profiles row`, ["S134"]),
+    row("record-input", "record", "a completed change review bound to its prepared request", "the review launcher and the in-session recorder", []),
     row("gate-entropy", "record", "entropy receipts that are valid", `${GATE}'s entropy row`, ["S135"]),
     // ---- the author's rule on the operator's own words, which the document
     // check holds a branch to. It reads every file under the ignored intake
