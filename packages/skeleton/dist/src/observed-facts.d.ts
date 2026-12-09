@@ -17,6 +17,18 @@ export { correctionCounts } from "./correction-observation.mjs";
 export declare const backgroundTaskKey: (id: string) => string;
 /** Whether a state the host or the journal gives a task is a finished one. */
 export declare const terminalTaskState: (state: unknown) => boolean;
+/** The task a host's notification names ahead of its summary, and its
+ * status. The key is the one its tool-use id's dispatch was journaled under,
+ * where `invoked` holds it, and its task id's own otherwise. The transcript's
+ * fold and the prompt hook's attribution both read a notice here. */
+export declare function taskNotice(notice: string, invoked: (invocationKey: string) => string | undefined): {
+    key: string | undefined;
+    status: string | undefined;
+};
+/** Whether a journal's rows hold the dispatch of the task under `key` and no
+ * end of it observed before `before`, a time in milliseconds. An end whose
+ * time cannot be read counts as an earlier one. */
+export declare function taskOpenBefore(rows: readonly Row[], key: string, before: number): boolean;
 export declare function observeBackgroundTool(tool: string, input: Row, output: Row, at: string, invocationId?: string, agentId?: string): Row | null;
 export declare function observedFacts(root: string, scope: ObservationScope, now?: string): {
     now: string;
@@ -70,7 +82,10 @@ export declare function transcriptMessages(path: string, inspection?: Transcript
 export declare function scanMessage(root: string, scope: ObservationScope, text: string, identity: string, now: string): void;
 export declare function deliverHedgeAdvisories(root: string, scope: ObservationScope): string;
 export declare function observeTypedCorrection(root: string, scope: ObservationScope, prompt: string, eventId?: string): void;
-/** All failures are informational. Stop never returns a blocking decision. */
+/** All failures are informational: this returns the text of a hook's message
+ * and decides nothing. Where a Stop asks the host to continue an unfinished
+ * turn, the Stop path decides it from recorded state, and no failure here
+ * asks for one. */
 export declare function observationBoundary(root: string, scope: ObservationScope, options?: {
     transcriptPath?: string;
     /** Rows already read from the explicit path at this prompt boundary. */

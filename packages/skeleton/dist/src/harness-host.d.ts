@@ -1,3 +1,4 @@
+import { readJournalRows } from "./dispatch-journal.mjs";
 import type { DecodeResult } from "@dotln/kernel";
 import { type AuthorityEnvelope, type CompiledFeedback, type CorrectionState, type HarnessEvent, type RoleOutsideWriteGrants, type AuthorityGrant } from "@dotln/compiler";
 import { gateTreeHash } from "./gate-evidence.mjs";
@@ -80,8 +81,12 @@ export declare function kitWorkerLaunch(command: string): {
  * advisory read it from here, so they agree on what counts. */
 export declare function workerUse(input: HarnessInput, tools?: HookConfig["tools"]): UseAdmission;
 /** A dispatch gets its own budget anchor while session observations retain
- * their original lifetime. Repeating an unfinished phase cannot reset it. */
-export declare function bindDispatchBound(root: string, session: HarnessSession, role: string, intent: string, workOrder: string | null, now?: string): void;
+ * their original lifetime. Repeating an unfinished phase cannot reset it.
+ * Returns the dispatch's start where this binding took it now, and nothing
+ * where it kept an earlier one: the first row the binding's hook writes
+ * records that start, so that a journal the hook began shows it holds the
+ * whole dispatch (WO-290 D019). */
+export declare function bindDispatchBound(root: string, session: HarnessSession, role: string, intent: string, workOrder: string | null, now?: string): string | undefined;
 export interface HarnessSession {
     executedOrders?: string[];
     boundDispatch?: {
@@ -264,7 +269,7 @@ export declare function harnessControl(root: string, workOrder?: string): Contro
  * boundary on the tool path either, so the dispatch takes none.
  */
 export declare function dispatchAdmissionPolicy(root: string): CompiledFeedback | null;
-declare function promptRoute(input: HarnessInput, transcript?: ReturnType<typeof transcriptMessages>): {
+declare function promptRoute(input: HarnessInput, transcript?: ReturnType<typeof transcriptMessages>, journal?: () => ReturnType<typeof readJournalRows> | undefined): {
     route: string;
     routeSource: string;
     attribution: string;
@@ -278,7 +283,7 @@ type PromptReceipt = {
     route?: ReturnType<typeof promptRoute>;
     cursor?: PromptCursor;
 };
-export declare function recordOperatorMessage(root: string, input: HarnessInput, source?: string, workerNames?: readonly string[], receipt?: PromptReceipt): void;
+export declare function recordOperatorMessage(root: string, input: HarnessInput, source?: string, workerNames?: readonly string[], receipt?: PromptReceipt, opensDispatch?: string): void;
 /** Codex exposes dispatches here, not a prompt hook or mid-turn inbox. */
 export declare function recordCodexDispatch(root: string, sessionId: string, action: string, workOrder?: string): void;
 interface ProcessRow {
