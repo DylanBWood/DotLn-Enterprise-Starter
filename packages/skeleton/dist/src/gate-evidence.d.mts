@@ -210,8 +210,30 @@ export declare function gateCodeIdentity(root: string, revision?: string): strin
  * by tree for reuse and meter history. Suite stdout is not an evidence field.
  */
 export declare const gateCacheRows = 256;
+/** A gate row's identity: its own JSON text. The writer's merge, the whole
+ * reader and the scan each hold one row for each identity.
+ * @param {GateCheck} row */
+export declare const gateRowIdentity: (row: GateCheck) => string;
+/** The whole reader's order: by the time each row was recorded, a row with
+ * no time first. The sort is stable, so rows recorded at the same time keep
+ * the order they were read in.
+ * @param {GateCheck} a @param {GateCheck} b */
+export declare const byRecordedAt: (a: GateCheck, b: GateCheck) => number;
 /** @param {string} root @param {string} [treeHash] @returns {GateCheck[]} */
 export declare function readGateChecks(root: string, treeHash?: string): GateCheck[];
+/** The whole record's rows handed to `visit` one at a time, for a caller
+ * that keeps a few fields of each and so never holds the record: a
+ * checkout that has run many gates keeps an archive for every tree it
+ * judged, and the rows whole take several times their bytes on disk in
+ * memory. The hot index is read first and kept; each archive is then read,
+ * its rows handed on and the archive let go before the next is read; the
+ * kept hot rows come last. A row both an archive and the hot index hold is
+ * handed on once, where `readGateChecks` places it before sorting. The rows
+ * come in the files' order, not by the time each was recorded. A file that
+ * cannot be read throws as it does for `readGateChecks`, after the rows of
+ * the files read before it were handed on.
+ * @param {string} root @param {(row: GateCheck) => void} visit */
+export declare function scanGateChecks(root: string, visit: (row: GateCheck) => void): void;
 /** Read files that could contain a row recorded since the bound. The writer
  * stamps a row before writing it. Allow for file systems that round a write
  * time down by up to two seconds. Callers select individual rows by time.
