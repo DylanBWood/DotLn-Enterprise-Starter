@@ -203,9 +203,15 @@ export declare function codeAttributes(root: string, revision: string | undefine
  * `dotln-documentation` (the package
  * READMEs no suite reads) is documentation for a reader, never product code,
  * so editing it after a gate leaves the gate's key intact; a README a test
- * reads as an input stays unmarked and counts (WO-115 D026).
- * @param {string} root @param {string} [revision] */
-export declare function gateCodeIdentity(root: string, revision?: string): string;
+ * reads as an input stays unmarked and counts (WO-115 D026). `exclude` names
+ * directory prefixes left out: a phase record names the identity without its
+ * order's own record directories, so that writing the record leaves what it
+ * names unchanged where a root keeps those directories outside docs/.
+ * @param {string} root @param {string} [revision]
+ * @param {{exclude?: string[]}} [options] */
+export declare function gateCodeIdentity(root: string, revision?: string, { exclude }?: {
+    exclude?: string[];
+}): string;
 /** The hot index stays bounded; older executable observations remain addressed
  * by tree for reuse and meter history. Suite stdout is not an evidence field.
  */

@@ -100,6 +100,7 @@ export const STOPS = Object.freeze([
     row("target-destinations", "record", "the kit's scoping of a target worktree: a command whose write destinations it cannot name", TARGET, ["S32"]),
     row("target-delegation", "record", "the kit's worker accounting in a target worktree: an agent launch or an interaction tool", TARGET, ["S33"]),
     row("driven-roots", "record", "a driven phase's binding to its order's recorded worktrees", TARGET, ["S35"]),
+    row("finding-ground", "record", "a judgment's basis: a blocking finding names its ground and a reproduction under the order's evidence", "npm run resume, at a verification's or a final review's result", []),
     // ---- a property of the host
     row("hook-input", "host", "the hook protocol: an input the hook cannot decode", HOOK, ["S19"]),
     row("target-runtime", "host", "a target worktree's guard: the launchpad's runtime it cannot reach judges nothing", TARGET, ["S28"]),
@@ -161,7 +162,7 @@ export const STOPS = Object.freeze([
         forward: "run one of the legal actions the message lists; npm run resume -- status prints them",
     }),
     row("command-attestation", "record", "the record's accuracy: a completion states the model, effort and version that ran", "npm run resume", ["S44"], { forward: "state the flags the message names" }),
-    row("command-headers", "record", "the form of an order's Model and Effort lines and of a report's actor header", "npm run resume", ["S45", "S46"], { forward: "write the line or the header the message prints" }),
+    row("command-headers", "record", "the form of an order's Model and Effort lines and of a phase record's actor", "npm run resume", ["S45", "S46"], { forward: "write the line or the actor the message prints" }),
     row("command-reactivation", "record", "an order's history: a withdrawn order is reactivated with a new dated note", "npm run resume", ["S47"], { forward: "add the dated note to the order, then activate it" }),
     row("command-own-off-ramp", "record", "a review's independence: an order's executor records no waiver, defect or retraction of its own", "npm run resume", ["S48"], {
         forward: "the verifier, the final reviewer or the operator records it from its own session",
@@ -170,7 +171,7 @@ export const STOPS = Object.freeze([
         forward: "activate the successor the message names, finish the order it waits on, or register the repository",
     }),
     row("command-completion", "record", "the completion record: every criterion judged, with a passing gate row at the current identity", "npm run resume, at each phase's completion", ["S51", "S52", "S53", "S54", "S55", "S56"], {
-        forward: "judge each criterion in handoff.md and run the gate the message names; it consumes the row and runs none itself",
+        forward: "write the PhaseResult record the message names; its fields are in the message",
     }),
     row("command-stored-body", "record", "a pull request's stored text, which matches the record's criterion lines", "npm run resume and worktree publish", ["S57"], { forward: "prepare the stored body again from the current record" }),
     row("command-record-rules", "record", "records that are not rewritten: a correction changes no verdict and moves no report", "npm run resume (target records, correct, waive, defect, retract, reopen-handoff, accept-overrun)", ["S58", "S59", "S60", "S61"], { forward: "each refusal names the form or the worktree that admits it" }),

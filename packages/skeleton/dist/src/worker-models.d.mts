@@ -25,9 +25,9 @@ export declare const KIT_MODELS: Readonly<{
     }>;
     astra: Readonly<{
         provider: "codex";
-        id: "gpt-6.2-astra";
+        id: "gpt-6.3-astra";
         effort: "max";
-        description: "GPT-6.2 Astra";
+        description: "GPT-6.3 Astra";
     }>;
     sonnet: Readonly<{
         provider: "claude";

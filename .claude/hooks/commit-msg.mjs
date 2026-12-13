@@ -1,6 +1,6 @@
 // Origin: {"ids":["no-attribution"],"loadoutId":"contributor","semanticHash":"fnv1a64:fdd350480c3d6b33"}
-const { runCommitMessageHook } = await import("../../.runtime/harness/74d086514d3aaf48/packages/skeleton/dist/src/harness-host.js");
-const { feedbackBoundary } = await import("../../.runtime/harness/74d086514d3aaf48/packages/skeleton/dist/src/feedback-boundary.js");
+const { runCommitMessageHook } = await import("../../.runtime/harness/0c7cae87ae2e3e3c/packages/skeleton/dist/src/harness-host.js");
+const { feedbackBoundary } = await import("../../.runtime/harness/0c7cae87ae2e3e3c/packages/skeleton/dist/src/feedback-boundary.js");
 await runCommitMessageHook({
   "compilerPackageVersion": "0.46.0",
   "runtime": {
@@ -73,7 +73,7 @@ await runCommitMessageHook({
       },
       {
         "path": "packages/skeleton/dist/src/gate-evidence.mjs",
-        "hash": "fnv1a64:90530c5e18e407fe"
+        "hash": "fnv1a64:86a3bf52018e6a98"
       },
       {
         "path": "packages/skeleton/dist/src/gate-deadlines.mjs",
@@ -176,7 +176,7 @@ await runCommitMessageHook({
         "hash": "fnv1a64:648734592818b19e"
       }
     ],
-    "snapshot": ".runtime/harness/74d086514d3aaf48"
+    "snapshot": ".runtime/harness/0c7cae87ae2e3e3c"
   },
   "stops": {
     "contribution-signoff": "advise",
@@ -194,6 +194,7 @@ await runCommitMessageHook({
     "driven-budget": "advise",
     "driven-helper": "advise",
     "driven-roots": "advise",
+    "finding-ground": "advise",
     "gate-configuration": "advise",
     "gate-declarations": "advise",
     "gate-entropy": "advise",
