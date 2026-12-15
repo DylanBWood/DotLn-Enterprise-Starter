@@ -90,6 +90,10 @@ export declare function bindDispatchBound(root: string, session: HarnessSession,
 export interface HarnessSession {
     executedOrders?: string[];
     boundDispatch?: {
+        planning?: {
+            branch: string;
+            origin: string;
+        };
         role: string;
         intent: string;
         workOrder: string | null;
@@ -282,7 +286,13 @@ type PromptCursor = {
 type PromptReceipt = {
     route?: ReturnType<typeof promptRoute>;
     cursor?: PromptCursor;
+    planningStart?: number;
+    planningOwner?: boolean;
 };
+/** A batch can deliver earlier queued messages before this one. A different
+ * direct submission ends the search. Never cross a damaged record or use a
+ * second delivery to overrule the first delivery of these words. */
+export declare function planningPromptDelivery(session: string, observation: Record<string, any>, words: string): string | undefined;
 export declare function recordOperatorMessage(root: string, input: HarnessInput, source?: string, workerNames?: readonly string[], receipt?: PromptReceipt, opensDispatch?: string): void;
 /** Codex exposes dispatches here, not a prompt hook or mid-turn inbox. */
 export declare function recordCodexDispatch(root: string, sessionId: string, action: string, workOrder?: string): void;
@@ -1075,7 +1085,6 @@ type AdvisedStops = string[];
 /** Recovery is advisory: the host retains its own sandbox and approval. */
 export declare const BOOTSTRAP_HATCH_TEXT = "Run node scripts/bootstrap.mjs to prepare this worktree; host permissions decide tool access.";
 export declare const GATE_STOP_TEXT: string;
-/** A new scratch convention, not discovery of a native harness scratch path. */
 export declare const harnessSessionScratch: (sessionId: string) => string;
 /**
  * WO-168 (WO-166-D015): a printed scratch path exists. Every place that

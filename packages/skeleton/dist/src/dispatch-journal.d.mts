@@ -9,6 +9,10 @@ export declare class DispatchJournalError extends Error {
 }
 /** @param {import("./harness-host.js").HarnessSession | null | undefined} journal */
 export declare const boundJournal: (journal: import("./harness-host.js").HarnessSession | null | undefined) => import("./harness-host.js").HarnessSession | {
+    planning?: {
+        branch: string;
+        origin: string;
+    };
     role: string;
     intent: string;
     workOrder: string | null;
@@ -27,6 +31,10 @@ export declare const dispatchNamesOrder: (intent: unknown) => boolean;
 /** Read and validate one journal with the same path-bearing error at every entry.
  * @param {string} file */
 export declare function readDispatchJournal(file: string): import("./harness-host.js").HarnessSession | {
+    planning?: {
+        branch: string;
+        origin: string;
+    };
     role: string;
     intent: string;
     workOrder: string | null;
@@ -48,6 +56,10 @@ export declare function readJournalRows(file: string, onUnreadableRowCount?: (ro
 export declare function readDispatchJournals(dir: string): {
     key: string;
     journal: import("./harness-host.js").HarnessSession | {
+        planning?: {
+            branch: string;
+            origin: string;
+        };
         role: string;
         intent: string;
         workOrder: string | null;

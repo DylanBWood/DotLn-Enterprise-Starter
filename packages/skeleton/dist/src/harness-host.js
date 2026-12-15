@@ -329,6 +329,10 @@ export function bindDispatchBound(root, session, role, intent, workOrder, now = 
         boundary--;
     const phaseBoundary = `${workOrder ?? "none"}:${request}:${boundary}`;
     const previous = session.boundDispatch;
+    // A planner may repeat the opening prompt. Only plan start changes which
+    // branch and counter belong to the dispatch.
+    if (role === "planner" && previous?.role === role && previous.planning)
+        return;
     const executed = new Set(session.executedOrders ?? []);
     if (session.role === "executor" && session.workOrder)
         executed.add(session.workOrder);
@@ -1407,6 +1411,8 @@ function precedingPromptObservation(input, journal, readableFrom, now, receipt) 
         return;
     }
     receipt.route = promptRoute(input, transcript, () => journal);
+    if (receipt.route.attribution === "operator")
+        receipt.planningOwner = planningOwnerRow(sessionKey(input), transcript.at(-1));
     if (cursor) {
         // An unfinished enqueue, or a delivery seen beyond the last interruption,
         // identifies its native submission. When the only match was already
@@ -1421,6 +1427,14 @@ function precedingPromptObservation(input, journal, readableFrom, now, receipt) 
             ? latest
             : undefined;
         receipt.cursor = native ? { ...cursor, position: native.position } : cursor;
+        // A mixed-content delivery can already be visible even when the general
+        // route is unknown. Include only this submission's own last delivery.
+        // The turn cursor can point back to an older enqueue or repetition.
+        receipt.planningStart =
+            native?.deliveredAt !== undefined &&
+                native.deliveredAt === transcript.at(-1)?.position
+                ? native.deliveredAt
+                : cursor.position;
     }
     if (!previous ||
         receipt.route.route === "interrupt" ||
@@ -1444,6 +1458,114 @@ function precedingPromptObservation(input, journal, readableFrom, now, receipt) 
         transcript,
         line: `DotLn: at hook observation time ${now}, this session had no recorded Stop after its preceding prompt.`,
     };
+}
+// A user-role message can carry a system notice or come from a worker.
+// Check these marks for grants in both delivery orders, without changing
+// the host's general prompt observations.
+function planningOwnerRow(session, row) {
+    if (!row ||
+        row.isMeta ||
+        row.isSidechain ||
+        row.agentId ||
+        row.agent_id ||
+        (row.sessionId !== undefined &&
+            (typeof row.sessionId !== "string" ||
+                digest(row.sessionId) !== session)) ||
+        (row.promptSource !== undefined &&
+            !["typed", "queued"].includes(row.promptSource)) ||
+        row.origin?.kind === "task-notification" ||
+        row.turnOrigin === "task_notification" ||
+        row.turnOrigin === "sdk")
+        return false;
+    if (row.type === "queue-operation")
+        return row.commandMode === "prompt";
+    if (row.type === "attachment")
+        return row.attachment?.commandMode === "prompt";
+    return row.type === "user" && row.message?.role === "user";
+}
+// Keep the host's locator in private session scratch. The journal holds
+// only its digest, the original file identity and the hook's byte boundary.
+function pendingPlanningPrompt(root, input, receipt) {
+    const path = input.transcript_path;
+    if (!path || !isAbsolute(path) || receipt?.planningStart === undefined)
+        return;
+    try {
+        const scratch = ensureHarnessSessionScratch(input.session_id, root);
+        if (scratch.advisory)
+            return;
+        const key = digest(path);
+        writeJson(join(scratch.path, `planning-${key}.json`), path);
+        return { key, start: receipt.planningStart };
+    }
+    catch {
+        // An unavailable locator leaves the prompt unattributed.
+        return;
+    }
+}
+/** A batch can deliver earlier queued messages before this one. A different
+ * direct submission ends the search. Never cross a damaged record or use a
+ * second delivery to overrule the first delivery of these words. */
+export function planningPromptDelivery(session, observation, words) {
+    const { key, start } = observation.pendingPlanningPrompt ?? {};
+    const cursor = observation.transcriptCursor;
+    if (!cursor ||
+        !/^[a-f0-9]{64}$/u.test(session) ||
+        !/^[a-f0-9]{64}$/u.test(key) ||
+        !Number.isSafeInteger(start) ||
+        start < 0)
+        return;
+    try {
+        const path = readJson(join(sessionScratchByKey(session), `planning-${key}.json`), null);
+        if (!path || !isAbsolute(path) || digest(path) !== key)
+            return;
+        let queued = observation.routeSource === "transcript-enqueue";
+        let decided = false;
+        let delivery;
+        transcriptMessages(path, {
+            scanFrom: start,
+            from(file) {
+                if (file.dev !== cursor.dev ||
+                    file.ino !== cursor.ino ||
+                    file.size <= start)
+                    throw new Error("Planning transcript changed or has no delivery");
+                return start;
+            },
+            unreadable() {
+                decided = true;
+            },
+            row(row, _position, terminated) {
+                if (decided || !terminated)
+                    return;
+                const text = submittedText(row);
+                if (text === undefined)
+                    return;
+                if (row.type === "queue-operation") {
+                    if (text === words) {
+                        if (row.commandMode && row.commandMode !== "prompt")
+                            decided = true;
+                        else
+                            queued = true;
+                    }
+                    return;
+                }
+                if (queued &&
+                    text !== words &&
+                    (row.promptSource === "queued" || row.type === "attachment"))
+                    return;
+                decided = true;
+                if (text === words && planningOwnerRow(session, row))
+                    delivery =
+                        row.type === "user"
+                            ? "transcript-user"
+                            : "transcript-queued-command";
+            },
+        });
+        return delivery;
+    }
+    catch {
+        // A missing, changed or unreadable transcript supplies no authority.
+        return;
+    }
 }
 export function recordOperatorMessage(root, input, source = harnessInputHarness(input) === "copilot-cli"
     ? "copilot-prompt-hook"
@@ -1491,8 +1613,20 @@ opensDispatch) {
                     return undefined;
                 }
             }));
+    const planningBoundary = session.boundDispatch?.planning &&
+        !input.agent_id &&
+        !input.agent_type &&
+        receipt?.planningOwner !== false
+        ? session.boundDispatch.phaseBoundary
+        : undefined;
     record(root, input, {
         typedEvent: "OperatorMessageObserved",
+        planningBoundary,
+        pendingPlanningPrompt: planningBoundary &&
+            source === "claude-prompt-hook" &&
+            route.attribution === "unattributed"
+            ? pendingPlanningPrompt(root, input, receipt)
+            : undefined,
         ...(receipt?.cursor ? { transcriptCursor: receipt.cursor } : {}),
         ...observationContext(session),
         // The host's own notification and a worker's hand-back are journaled
@@ -5236,7 +5370,8 @@ function planningWriteRefusal(input, root, tools) {
     return null;
 }
 /** A new scratch convention, not discovery of a native harness scratch path. */
-export const harnessSessionScratch = (sessionId) => join(tmpdir(), "dotln", digest(sessionId), "scratch");
+const sessionScratchByKey = (key) => join(tmpdir(), "dotln", key, "scratch");
+export const harnessSessionScratch = (sessionId) => sessionScratchByKey(digest(sessionId));
 /** Why a path is not a real directory the session user owns; null when it is. */
 const notOwnDirectory = (info) => info.isSymbolicLink()
     ? "it is a symbolic link"
@@ -6224,7 +6359,7 @@ async function evaluateExistingHarnessHook(config, input, root, boundary, outsid
         }
         if (input.hook_event_name === "PostToolUse" &&
             ["Agent", "Task"].includes(input.tool_name ?? "")) {
-            linkSubagentResult(harnessStateDirectory(root), input);
+            linkSubagentResult(harnessStateDirectory(root), input, root);
             linkDrivenResult(input);
         }
         const before = session.reads.length;

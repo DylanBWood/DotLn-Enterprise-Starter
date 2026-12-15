@@ -75,7 +75,9 @@ export declare function scanHedges(text: string, facts: ReturnType<typeof observ
 interface TranscriptInspection {
     /** Byte position from which even a large record must be judged. */
     from: (file: Stats) => number;
-    row: (row: Row, position: number) => void;
+    /** Inspect only an appended interval, retaining no transcript history. */
+    scanFrom?: number;
+    row: (row: Row, position: number, terminated: boolean) => void;
     unreadable: (position: number) => void;
 }
 export declare function transcriptMessages(path: string, inspection?: TranscriptInspection): Row[];

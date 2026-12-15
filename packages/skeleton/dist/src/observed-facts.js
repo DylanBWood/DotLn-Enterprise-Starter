@@ -414,7 +414,10 @@ export function transcriptMessages(path, inspection) {
         const size = file.size;
         const buffer = Buffer.alloc(65536);
         const result = [];
-        let position = 0, lineStart = 0, pending = Buffer.alloc(0), oversized = false;
+        let position = inspection?.scanFrom ?? 0, lineStart = position, pending = Buffer.alloc(0), oversized = false;
+        if (position &&
+            (readSync(fd, buffer, 0, 1, position - 1) !== 1 || buffer[0] !== 10))
+            throw new Error("Transcript interval does not start at a record boundary");
         const finishLine = (end, terminated) => {
             if (oversized && lineStart < largeFrom)
                 return;
@@ -443,8 +446,9 @@ export function transcriptMessages(path, inspection) {
             }
             if (row === null || typeof row !== "object")
                 return;
-            inspection?.row(row, lineStart);
-            if (terminated &&
+            inspection?.row(row, lineStart, terminated);
+            if (inspection?.scanFrom === undefined &&
+                terminated &&
                 !oversized &&
                 (row.type === "response_item" ||
                     row.message ||

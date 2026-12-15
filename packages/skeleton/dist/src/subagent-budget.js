@@ -7,8 +7,7 @@ import { configuredControlDirectory } from "./temporary-root-records.mjs";
  * command names no host. */
 export const KIT_HOSTS = ["claude", "codex", "unattributed"];
 const hash = (value) => createHash("sha256").update(value).digest("hex");
-const paths = (directory, session) => {
-    const key = hash(session);
+const paths = (directory, key) => {
     return {
         counter: join(directory, `${key}.subagents.json`),
         lock: join(directory, `${key}.subagents.lock`),
@@ -50,12 +49,14 @@ export function readSubagentCap(root) {
 // that carries it. A root with no scripts tree (a target worktree, a bare
 // fixture) has no acceptance to read, and the budgets file's value stands.
 const requireModule = createRequire(import.meta.url);
-function acceptedCap(root, base, sessionKey) {
+function dispatchBudget(root, sessionKey) {
+    const base = readSubagentCap(root);
+    const fallback = { cap: base, counterKey: sessionKey };
     const module = join(root, "scripts/lib/dispatch-bound.mjs");
     if (!lstatSync(module, { throwIfNoEntry: false })?.isFile())
-        return base;
+        return fallback;
     try {
-        return requireModule(module).dispatchSubagentCap(root, base, {
+        return requireModule(module).dispatchSubagentBudget(root, base, {
             sessionKey,
         });
     }
@@ -63,7 +64,7 @@ function acceptedCap(root, base, sessionKey) {
         // A control record that cannot be read grants nothing: the budgets
         // file's value stays the cap, and the lifecycle's own commands name the
         // unreadable record.
-        return base;
+        return fallback;
     }
 }
 /** The cap a session's dispatch runs under: the budgets file's value, or the
@@ -73,7 +74,7 @@ function acceptedCap(root, base, sessionKey) {
  * own count) takes it here, so no session edits the budgets file for one
  * order. `sessionKey` is the digest the session's journal is filed under. */
 export function dispatchSubagentCap(root, sessionKey) {
-    return acceptedCap(root, readSubagentCap(root), sessionKey);
+    return dispatchBudget(root, sessionKey).cap;
 }
 function readCounter(path) {
     let value;
@@ -125,9 +126,9 @@ function save(path, counter) {
     writeFileSync(temporary, JSON.stringify(counter) + "\n", { mode: 0o600 });
     renameSync(temporary, path);
 }
-function transaction(directory, session, run) {
+function transaction(directory, key, run) {
     mkdirSync(directory, { recursive: true, mode: 0o700 });
-    const p = paths(directory, session);
+    const p = paths(directory, key);
     let locked = false;
     for (let i = 0; i < 50; i++) {
         try {
@@ -152,7 +153,7 @@ function transaction(directory, session, run) {
 }
 export function initializeSubagentCounter(directory, session) {
     try {
-        transaction(directory, session, (p) => {
+        transaction(directory, hash(session), (p) => {
             if (lstatSync(p.started, { throwIfNoEntry: false })) {
                 readCounter(p.counter);
                 return;
@@ -248,10 +249,9 @@ export function workersLine(row) {
 export function subagentUsage(root, directory, session, hashed = false) {
     let cap = null;
     try {
-        cap = dispatchSubagentCap(root, hashed ? session : hash(session));
-        return observation(readCounter(hashed
-            ? join(directory, `${session}.subagents.json`)
-            : paths(directory, session).counter), cap);
+        const budget = dispatchBudget(root, hashed ? session : hash(session));
+        cap = budget.cap;
+        return observation(readCounter(paths(directory, budget.counterKey).counter), cap);
     }
     catch (error) {
         return unknown(cap, cause(error));
@@ -270,7 +270,7 @@ const spawnerUseCount = (counter, spawner) => counter.direct.filter((row) => row
  * worker's helpers after they ran reads this to judge the worker's cap. */
 export function subagentSpawnerUses(directory, session, spawner) {
     try {
-        return spawnerUseCount(readCounter(paths(directory, session).counter), hash(spawner));
+        return spawnerUseCount(readCounter(paths(directory, hash(session)).counter), hash(spawner));
     }
     catch {
         return null;
@@ -286,14 +286,15 @@ export function subagentSummary(row, root) {
 export function admitSubagentTool(root, directory, input, spawn, options = {}) {
     let cap = null;
     try {
-        cap =
-            options.cap === undefined
-                ? dispatchSubagentCap(root, hash(input.session_id))
-                : options.cap;
-        return transaction(directory, input.session_id, (p) => {
+        const key = hash(input.session_id);
+        const budget = options.cap === undefined
+            ? dispatchBudget(root, key)
+            : { cap: options.cap, counterKey: key, planning: false };
+        cap = budget.cap;
+        return transaction(directory, budget.counterKey, (p) => {
             const counter = readCounter(p.counter);
             const capObservation = () => `DOTLN_SUBAGENT_CAP_REFUSED: count ${observation(counter, cap).countKind === "minimum-observed" ? "at least " : ""}${observation(counter, cap).count}, cap ${cap}; ${budgetsLabel(root)} subagentCap, or the cap accepted for this dispatch, would be exceeded.`;
-            const refusalText = () => `${capObservation()} Every launch, re-task and kit launch counts one use; batch the remaining work into fewer uses. The operator can state a larger cap for this dispatch in ordinary language; record it with npm run resume -- accept-overrun subagentCap --ceiling <n|unlimited> --reason <text> --capture <path> --capture-hash sha256:<digest> <actor-flags>, and never by editing the budgets file.`;
+            const refusalText = () => `${capObservation()} Every launch, re-task and kit launch counts one use; batch the remaining work into fewer uses. The operator can state a larger cap for this dispatch in ordinary language; record it with npm run resume -- accept-overrun subagentCap${budget.planning ? " --planning" : ""} --ceiling <n|unlimited> --reason <text> --capture <path> --capture-hash sha256:<digest> <actor-flags>, and never by editing the budgets file.`;
             const refuse = () => {
                 save(p.counter, counter);
                 return { refusal: refusalText(), usage: observation(counter, cap) };
@@ -493,7 +494,7 @@ export function drivenSubagentUsage(worker) {
     if (!context)
         return null;
     try {
-        const counter = readCounter(paths(context.directory, context.session).counter);
+        const counter = readCounter(paths(context.directory, hash(context.session)).counter);
         return {
             ...observation(counter, context.ceiling),
             perSpawnerCap: context.cap,
@@ -563,11 +564,12 @@ export function linkDrivenResult(input) {
     });
 }
 /** PostToolUse's observed join is exact; it never guesses from arrival order. */
-export function linkSubagentResult(directory, input) {
+export function linkSubagentResult(directory, input, root) {
     if (!input.tool_use_id || typeof input.tool_response?.agentId !== "string")
         return;
     try {
-        transaction(directory, input.session_id, (p) => {
+        const key = hash(input.session_id);
+        transaction(directory, root ? dispatchBudget(root, key).counterKey : key, (p) => {
             const counter = readCounter(p.counter);
             const direct = counter.direct.find((v) => v.invocation === hash(input.tool_use_id));
             if (!direct)

@@ -1545,6 +1545,12 @@ fold validates each event's shape; the route judges its legality.
   No surface computes standing from a fresh anchor, zero consumption or an exceeded
   verdict from that error (WO-234 D013, D018). The meter records stops, acceptances and
   the next same-order event with its delay for planning.
+- `npm run resume -- accept-overrun subagentCap --planning --ceiling <value|unlimited> --reason <text> --capture <path> --capture-hash sha256:<digest> <actor-flags>`
+  records the owner's grant in the original planning dispatch journal.
+  It requires an open pass and an attributed owner message in the attached
+  planner session. It selects no work order. See the
+  [planning pass instructions](#operator-opened-planning-pass).
+
 - `npm run resume -- waive <criterion> --reason <text> --capture <path> --capture-hash sha256:<digest> <actor-flags>`
   appends `CriterionWaived` in `verifying`, `needs-fix`, `held`, `repairing`,
   `verified` or `final-review`. The capture is an ignored, untracked file under
@@ -2005,14 +2011,56 @@ for one episode, not the whole workstream. Each pass that consumed a review is l
 
 Preconditions and inputs:
 
-1. Run on the clean main checkout. Between work orders is the normal case; an
-   active order is context, never a scope fence, exactly as in ideation mode.
-   Run `npm run plan -- start <slug>` before the first planning write. It
-   requires clean main and creates `planning/YYYY-MM-DD-<slug>` through the
-   classified command path; unknown tool effects are advisory and host permissions decide. It also
-   returns the first bounded page of the public follow-up register. A stale
-   register refuses entry before creating the branch; refresh it with
-   `npm run meta` and include that document update in the preceding checkpoint.
+1. Start on clean `main`. Most passes run between orders. An active order
+   supplies context and leaves the scope of planning open, as in ideation.
+   Before the first planning write, run `npm run plan -- start <slug>`.
+   It creates `planning/YYYY-MM-DD-<slug>` through the classified command
+   path and returns the first page of the public follow-up register. Host
+   permissions decide unknown tool effects, which are advisory. A stale
+   register stops startup before branch creation. Refresh it with
+   `npm run meta` and include that update in the preceding checkpoint.
+
+   Use a fresh planner session to open a pass that may need a higher
+   worker cap or re-entry. A session that retains an earlier role, even
+   from `resume: status`, can still open the branch. It keeps its previous
+   observations and uses the configured cap. The same applies if the
+   planner is still bound to a different open pass. Neither case creates
+   a new dispatch to resume. [Session and recovery rules](../../UPSTREAM.md#upstream-pointers).
+
+   The opening command accepts `--cutoff` followed by a future UTC timestamp
+   ending in `Z`. If startup stopped before creating the branch and
+   `main` is clean, retry the opening command. If the branch exists,
+   continue the bound pass in a planner session in the original checkout
+   on that branch. Run `npm run plan -- start <slug> --resume` to attach
+   to the one open dispatch and skip startup work. Check the original
+   count and remaining uses with `node scripts/harness.mjs usage <session>`.
+
+   The owner can [grant a higher worker cap](../KIT.md#a-planning-pass-that-needs-more-workers)
+   for this dispatch. Use the planning form of `accept-overrun` in the
+   attached session with the owner's exact message in ignored intake.
+   The host's message record establishes the owner, and the actor flags
+   identify the recorder.
+
+   In Claude Code, a prompt can precede its delivery. For each matching
+   prompt the grant command checks the host's evidence separately. A
+   pending repeat cannot hide an earlier confirmed grant. For a prompt
+   the hook could not attribute, the command checks that submission in
+   the same transcript. It compares all typed text, including text beside
+   attachments. The hook observation stays as recorded.
+
+   A direct prompt needs its own user delivery. An enqueue without a
+   command mode must await a matching user delivery or a queued command
+   in prompt mode. Earlier queued deliveries in that batch can precede
+   the grant. A worker copy, a system notice or text from before the
+   submission supplies no authority. If confirmation fails, retry after
+   delivery or have the owner type the grant again in the attached session.
+   [Delivery evidence](../../UPSTREAM.md#upstream-pointers)
+   and [matching rules](../../UPSTREAM.md#upstream-pointers).
+
+   Re-entry carries the ceiling and the count.
+   Successful `plan publish`, the cutoff or `npm run plan -- cancel <slug>`
+   ends the grant. A later pass reads its own policy.
+   [Planning dispatch decision](../../UPSTREAM.md#upstream-pointers).
 2. Read `npm run plan -- failures`; route each failed report's cause in the pass.
    Its `pairedRounds` table counts, for every order whose header declares a
    paired first round and whose decisions record that round's findings, what
@@ -2136,7 +2184,11 @@ Preconditions and inputs:
    operator's standing directions, each as the rule with its date and capture
    digest, and never an account of the day, the history of how a rule arrived
    or a characterization of the operator; the pass's own document holds the
-   day. A standing rule enters that record, or any standing document, only
+   day. A pass reads that record at entry, before it weighs a new directive.
+   A rule every session must apply, whatever its role, is written into the
+   root instruction file's floor, the one text every session reads untold: a
+   rule kept only in a workstream's section reaches the sessions that read
+   that workstream. A standing rule enters that record, or any standing document, only
    from an operator message the session journal holds: the pass names each
    one in its document's `Rules recorded` block, which `plan start` writes
    empty, as `{rule, document, section, message: {sessionKey, recordedAt},
@@ -2199,9 +2251,11 @@ captureDigest}` with an optional `class`, and the plan check reads that
    every standing document
    ([WO-281](../evidence/WO-281/decisions.md#wo-281-d010--step-4-the-document-check-lists-the-long-paragraphs-a-branch-writes-in-standing-documents-at-a-figure-of-120-words-and-prints-the-whole-list-on-request);
    [a figure the check cannot use stops no command](../evidence/WO-281/decisions.md#wo-281-d022--round-ones-fixes-as-built-the-rule-table-regenerated-a-case-for-criterion-3-no-refusal-over-the-figure-the-cases-the-reviewers-found-missing-and-the-guide-and-the-map-changed-where-a-reader-was-stopped-or-the-text-read-as-filler)).
-8. The critics' record is read at every pass, by a critic of the critics,
-   from the release in which the kit launches it by name (the second kind
-   of WO-288's Part A). Until then the input is core's alone: its pass
+8. The critics' record is read at every pass, by a critic of the critics.
+   The kit does not launch it by name: that was Part A of WO-288, which
+   the pass of 2026-12-13 declined with what reopens it
+   ([its answer](../../UPSTREAM.md#upstream-pointers)).
+   The input is core's alone: its pass
    launches one research worker with
    [the brief the 2026-11-16 pass kept](../planning/passes/the-kit-stops-no-work-2026-11-16-critic-of-the-critic-brief.md),
    which an instance does not carry, over the criticisms and the
@@ -2906,9 +2960,9 @@ order whose output a part consumes.
 The workers, the critic's interval and any midpoint are the order's to
 state. In this repository the critic on a cadence is on for an order of
 this form by core's own election, on the worker the operator named; an
-instance elects its own. Until WO-288 changes it, the executor's role
+instance elects its own. The executor's role
 text gives an order in parts a ladder for each part, and a queue order's
-own text is the one to follow.
+own text is the one to follow; WO-315 removes that text with the form.
 
 ### Paired passes and the synthesis pass
 
@@ -4077,6 +4131,11 @@ A finding fixed during a passing final review remains listed once with its
 original class and the `follow-up` route; the report prose records its fix and
 passing evidence. This retains the complete finding count without adding a
 fourth route or presenting an already fixed defect as an unmet criterion.
+A final review's `findings` hold what that review found. A follow-up the
+verification listed, which the final review repairs, stays in the
+verification's record and is not listed again, since the class counts measure
+what verification missed; the report's prose and the order's decision record
+its repair.
 
 Every finding takes a route: `blocking` when an acceptance criterion is
 unmet, or when the change breaks behavior `main` had and a probe or fixture

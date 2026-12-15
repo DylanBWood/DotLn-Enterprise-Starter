@@ -129,4 +129,4 @@ export declare function admitDrivenTool(input: SpawnInput, spawn: boolean, use?:
 } | undefined;
 export declare function linkDrivenResult(input: SpawnInput): void;
 /** PostToolUse's observed join is exact; it never guesses from arrival order. */
-export declare function linkSubagentResult(directory: string, input: SpawnInput): void;
+export declare function linkSubagentResult(directory: string, input: SpawnInput, root?: string): void;
