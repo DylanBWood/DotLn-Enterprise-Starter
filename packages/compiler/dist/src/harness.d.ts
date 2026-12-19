@@ -4,6 +4,11 @@ import type { AuthorityEnvelope, AuthorityGrant, CompiledProgram } from "./types
  * Observation failures show the message; they never alter a permission decision.
  */
 export declare function showHarnessAdvisory(sessionId: string | undefined, event: string, cause: string, claimMarker: (key: string) => boolean): boolean;
+/** Says whether a session starts anew; the session hook embeds its source. */
+export declare function startsSession(input: {
+    hook_event_name?: unknown;
+    source?: unknown;
+} | null | undefined): boolean;
 /** Read only the first content line, allowing blanks, the host's own elements
  * before the operator's text and one opening paste fence. Claude Code hands a
  * pasted message wrapped in a `pasted_content` element, whose opening tag is
@@ -49,7 +54,7 @@ export declare function harnessSessionPhase(session: {
 }): string;
 /** The equipped answer rule's reminder when an operator's message arrives
  * with a preceding prompt still open. */
-export declare const OPERATOR_ANSWER_CONTEXT = "DotLn: answer this first, in one short paragraph before any tool call, once for everything that reached you together; then go on, unless it tells you to stop or wait.";
+export declare const OPERATOR_ANSWER_CONTEXT = "DotLn: answer everything that reached you together once, in one sentence under 200 characters before your next tool call. Then go on unless asked to stop or wait. Save anything longer for your last message of the turn.";
 /** A dispatch may lead following direction after a semicolon or newline.
  * Between the lifecycle phrase and that direction the operator may name the
  * workers the session is to launch: a closing run of words that opens with

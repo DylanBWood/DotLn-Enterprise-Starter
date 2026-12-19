@@ -77,8 +77,11 @@ interface TranscriptInspection {
     from: (file: Stats) => number;
     /** Inspect only an appended interval, retaining no transcript history. */
     scanFrom?: number;
-    row: (row: Row, position: number, terminated: boolean) => void;
-    unreadable: (position: number) => void;
+    /** Starts with the whole row that scanFrom cuts through. */
+    wholeRows?: boolean;
+    row: (row: Row, position: number, terminated: boolean, end: number) => void;
+    /** Reports an unreadable row, partial where scanFrom or the end cuts it. */
+    unreadable: (position: number, partial?: boolean) => void;
 }
 export declare function transcriptMessages(path: string, inspection?: TranscriptInspection): Row[];
 export declare function scanMessage(root: string, scope: ObservationScope, text: string, identity: string, now: string): void;

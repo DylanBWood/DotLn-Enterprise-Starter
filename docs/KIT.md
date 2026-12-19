@@ -3267,13 +3267,14 @@ signed in to:
 #### An operator's question
 
 You can message a working session in ordinary language. With the author's
-`question-pathways` rule equipped, the role asks the session to reply in one
-short paragraph of visible chat text before its next tool call.
+`question-pathways` rule equipped, the session answers in visible chat text
+before its next tool call. A message that opens a turn gets one short
+paragraph. During the work, the reply is one sentence under 200 characters.
 [Rules a pass records](#rules-a-pass-records)
 
-When your message arrives alongside a tool result, the role asks for that
-reply alone, in one short sentence under 200 characters. Claude's API can
-return a longer note written between tool calls as a progress update, and
+When your message arrives alongside a tool result, the session answers
+before acting on the result. Claude's API can return a longer note
+written between tool calls as a progress update, and
 Claude Code then shows you the API's summary. In the sample from Claude Code
 2.1.332 to 2.1.337, 760 of 761 notes kept as text after a tool result were
 under 200 characters. A stored summary gives no original character count.
@@ -3307,17 +3308,66 @@ that cannot distinguish Ctrl+Enter
 from Enter, press **Ctrl+X**, then **Ctrl+S**.
 [Claude Code interactive mode](https://code.claude.com/docs/en/interactive-mode#when-claude-code-sends-what-you-queued)
 
-A message sent while the hook of the prompt before it is still running
-waits longest. That hook runs for about a second after a dispatch phrase.
-In eleven recorded sessions on Claude Code 2.1.335 and 2.1.336, the host
-held such a message until the running turn ended and then sent it as a
-prompt of its own. Until it had gone out, the host passed nothing typed
-after it to the running turn, a request to stop included. In three
-sessions that typed the next message after the turn's first model request,
-the host held nothing: each message reached the running turn when the
-running tool call returned.
+DotLn needs a record from your message's prompt hook. If you type while
+the previous prompt hook is running, you may have to wait for Claude Code
+to deliver the message. In eleven sessions on 2.1.335 and 2.1.336, Claude
+Code ran the second prompt hook only after the turn ended.
+[When the prompt hook ran](../UPSTREAM.md#upstream-pointers)
+
+At the end of the first tool call your session starts after the prompt hook
+records your message, DotLn hands the queued message to the session if Claude
+Code's transcript still shows it waiting. Every kind of call carries it: an
+MCP call, a call that fails, one that reads an image or a file outside the
+project, and one that runs from a subfolder. So does a call made while
+`analysis:` or `operator override:` is on.
+[How the hook identifies a waiting message](../UPSTREAM.md#upstream-pointers)
+[Calls the hook cannot otherwise record](../UPSTREAM.md#upstream-pointers)
+[Calls under a recovery control](../UPSTREAM.md#upstream-pointers)
+
+If a permission rule denies a call without running its end hook, the next
+call can carry the message once the transcript shows the denial.
+[Calls with no end hook](../UPSTREAM.md#upstream-pointers)
+
+Claude Code may deliver the same text later, sometimes with that very
+result. The session is asked to answer once. If you remove
+`question-pathways`, DotLn still supplies the text, time and notice of
+later delivery, with no answer instructions.
+
+If you take a queued message back with the Up key before a call hands it
+over, the session never sees it. After the hand-over the session has read
+it, so send a correction instead.
+[What ends a message's wait](../UPSTREAM.md#upstream-pointers)
+
+If you close a session while a message still waits, send the message again
+after you resume. Claude Code 2.1.351 dropped the queued message when the
+session closed. DotLn treats your repeat as a new message, including when
+you resume under `analysis:` or `operator override:`.
+[What a resumed session loses](../UPSTREAM.md#upstream-pointers)
+[Repeating a message after recovery](../UPSTREAM.md#upstream-pointers)
+
+If a queued question opens a turn after an interrupt and you type it
+again, the repeat is a separate message. If it is still waiting at the
+next eligible call, the session gets it with the time of the repeat.
+[How the hook distinguishes repeated messages](../UPSTREAM.md#upstream-pointers)
+
+The hook cannot interrupt a long call. A message typed during that call
+can arrive with its result. If it stays queued, the hook needs another
+call in the same turn and a readable transcript. With no further call,
+delivery remains up to Claude Code. Three messages sent later in the turn
+reached versions 2.1.335 and 2.1.336 during the work.
+On 2.1.345 a message sent well into the turn waited through 23 calls.
 [Queue observations](../UPSTREAM.md#upstream-pointers)
 [Sessions with a clear queue](../UPSTREAM.md#upstream-pointers)
+[A later hold](../UPSTREAM.md#upstream-pointers)
+
+In three sessions on Claude Code 2.1.347, the recorder typed a question
+during a model request after the first tool result. In all three the
+question was still queued when the hook checked. DotLn handed it over at
+call 3, the first call started after the question. Claude Code delivered
+its copy with the same result. Each session answered once. These runs
+show how the session handled two copies. They give no measure of time
+saved during a longer hold.
+[Terminal observations](../UPSTREAM.md#upstream-pointers)
 
 Core work orders can explicitly run
 `DOTLN_LIVE_HARNESS=1 node scripts/operator-turn-episode.mjs` to record

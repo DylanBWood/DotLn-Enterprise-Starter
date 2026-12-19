@@ -401,6 +401,19 @@ export function scanHedges(text, facts) {
         });
     });
 }
+function rowStart(fd, position) {
+    const buffer = Buffer.alloc(65536);
+    let end = position;
+    while (end > 0) {
+        const from = Math.max(0, end - buffer.length);
+        const length = readSync(fd, buffer, 0, end - from, from);
+        const newline = buffer.subarray(0, length).lastIndexOf(10);
+        if (newline >= 0)
+            return from + newline + 1;
+        end = from;
+    }
+    return 0;
+}
 // Ordinary consumers retain only bounded message rows. A prompt judging an
 // interval inspects larger records in that interval one at a time. Their
 // payloads never enter the retained message array.
@@ -414,10 +427,15 @@ export function transcriptMessages(path, inspection) {
         const size = file.size;
         const buffer = Buffer.alloc(65536);
         const result = [];
-        let position = inspection?.scanFrom ?? 0, lineStart = position, pending = Buffer.alloc(0), oversized = false;
+        const scanFrom = inspection?.scanFrom ?? 0;
+        let position = scanFrom;
         if (position &&
-            (readSync(fd, buffer, 0, 1, position - 1) !== 1 || buffer[0] !== 10))
-            throw new Error("Transcript interval does not start at a record boundary");
+            (readSync(fd, buffer, 0, 1, position - 1) !== 1 || buffer[0] !== 10)) {
+            if (!inspection?.wholeRows)
+                throw new Error("Transcript interval does not start at a record boundary");
+            position = rowStart(fd, position);
+        }
+        let lineStart = position, pending = Buffer.alloc(0), oversized = false;
         const finishLine = (end, terminated) => {
             if (oversized && lineStart < largeFrom)
                 return;
@@ -441,12 +459,12 @@ export function transcriptMessages(path, inspection) {
                 row = JSON.parse(bytes.toString("utf8"));
             }
             catch {
-                inspection?.unreadable(lineStart);
+                inspection?.unreadable(lineStart, !terminated || lineStart < scanFrom);
                 return;
             }
             if (row === null || typeof row !== "object")
                 return;
-            inspection?.row(row, lineStart, terminated);
+            inspection?.row(row, lineStart, terminated, end);
             if (inspection?.scanFrom === undefined &&
                 terminated &&
                 !oversized &&

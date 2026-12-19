@@ -1378,6 +1378,13 @@ The agent still acts within the actual operator request and the host's tool
 permissions. These controls must be present in Claude's generated entry code
 and Codex's shared instructions, with a dependency-free local adapter.
 
+While either control is on, Claude's observers and Stop hook judge nothing
+and still journal each call's start, its end and the turn's end, and the
+session hook a session's start. A message typed during the turn therefore
+reaches the session at its next call, joined to the control's own answer. A
+runtime that cannot load or fails its pins leaves that answer as it is
+([decision](../../UPSTREAM.md#upstream-pointers)).
+
 The override is the operator's last resort for pushing something through
 whatever state the repository is in, and no refusal names it as its route.
 Every stop is a row of the table of stops
@@ -2255,15 +2262,19 @@ captureDigest}` with an optional `class`, and the plan check reads that
    The kit does not launch it by name: that was Part A of WO-288, which
    the pass of 2026-12-13 declined with what reopens it
    ([its answer](../../UPSTREAM.md#upstream-pointers)).
-   The input is core's alone: its pass
-   launches one research worker with
+   The input is core's alone: its pass launches one research worker with
    [the brief the 2026-11-16 pass kept](../planning/passes/the-kit-stops-no-work-2026-11-16-critic-of-the-critic-brief.md),
    which an instance does not carry, over the criticisms and the
-   operator's recorded corrections since the last pass. For each class it
-   reports, the pass changes a document in
-   the pass, files the change in an order, or declines it with what would
-   show the decline wrong; a class given nothing is read again when it
-   comes back.
+   operator's recorded corrections since the last pass.
+
+   The worker answers first for each remedy of the last pass, an order or a
+   recommendation: whether it held, broke, met no occasion or was not done,
+   with the line or the commit that shows it. The pass writes those answers
+   as its [_Earlier fixes_](../../UPSTREAM.md#upstream-pointers),
+   beside the earlier orders on its own subject. For each class the worker
+   reports and each change it recommends, the pass changes a document in the
+   pass, files the change in an order, or declines it with what would show
+   the decline wrong; one given nothing is read again when it comes back.
 
    A class that came back while a rule for it stood is answered first by
    looking for what the kit itself said at the moment of choice: a
@@ -4138,8 +4149,8 @@ what verification missed; the report's prose and the order's decision record
 its repair.
 
 Every finding takes a route: `blocking` when an acceptance criterion is
-unmet, or when the change breaks behavior `main` had and a probe or fixture
-shows it (fail the verdict); `follow-up` for every other defect, reproduced
+unmet, or when the change breaks behavior `main` had and a probe on
+supported input shows it (fail the verdict); `follow-up` for every other defect, reproduced
 and boarded, a defect in the declared surfaces that breaks no criterion
 among them; or `operator` for a decision packet that names the choice only
 the operator can make, evidence, alternatives and consequence. The verdict
@@ -4156,9 +4167,12 @@ immutable report, never the implementation it judges.
 
 A blocking finding names the criterion it fails and the supported input
 that reproduces it, or the behavior `main` had and the probe that shows
-the change broke it. An input the verifier constructed outside the
-supported vocabulary, a hardening wish or a design preference is a
-follow-up: WO-247's verifier announced that an injected status string would
+the change broke it.
+[How work runs §3](14-how-work-runs.md#3-what-ends-an-order) says what
+supported input is and which input that a judge writes by hand returns an
+order, and a judge reads it before routing a finding. A finding on an input
+that the section does not let return the order, a hardening wish or a design
+preference is a follow-up: WO-247's verifier announced that an injected status string would
 block criterion 1 before any supported input reproduced it, corrected the
 classification before filing and boarded the hardening (D014), and the
 operator's direction of 2026-11-01 is that more findings take that funnel
@@ -4366,7 +4380,11 @@ failure on an input no writer produces, with no code. A reviewer's
 round-one finding blocks on the verifier's standard above: the criterion it
 fails with a supported input, a leak, or behavior `main` had. The brief of
 every round states that standard, and a round-one brief asks each finding to
-say which writer produces the input it names or that it found none. A parsed
+say which writer produces the input it names or that it found none. A review
+worker's label sorts findings for the executor before a handoff and returns
+no order: the judgment above decides what is fixed, and a judge returns an
+order only on the grounds of
+[How work runs §3](14-how-work-runs.md#3-what-ends-an-order). A parsed
 structure is preferred to a new scanner of source text. WO-259's executor
 wrote and then reverted a second JSON reader for a key spelling no writer
 produces because its reviewer had marked the finding blocking, and thirteen
@@ -4888,16 +4906,21 @@ and generated evidence, including fixtures, manifests and installed guidance.
   records its path, its head commit and whether a remote held it; intake and
   declared submodules stay, an operator word through `--material` preserves a
   scratch repository, and teardown is never forced.
-- **Comments (WO-188).** A comment says what the code does or why, in words a
-  reader who has not seen the order understands; an order, report, finding or
-  decision identifier never leads or replaces that explanation, and a
-  report-local label (a verification or final-review finding label, a bare
-  decision number) never appears in code. The document gate refuses a new or
-  changed comment line that breaks the rule; the lines that carried one when
-  the check was installed, all in edition-registered sources, pass by a
-  fingerprint baseline in `docs/control/comment-baseline.json` that only
-  shrinks: a baselined line that is edited without being fixed fails, and a
-  file outside every evidence edition is never baselined.
+- **Comments (WO-188).** Where a comment stands, how long it and a test title
+  may be, and how a message reads is
+  [one table](../../UPSTREAM.md#upstream-pointers), which a check holds changed
+  lines to from WO-355's release. A comment says what the code does or why, in
+  words a reader who has not seen the order understands; an order, report,
+  finding or decision identifier never leads or replaces that explanation,
+  and a report-local label (a verification or final-review finding label, a
+  bare decision number) never appears in code.
+
+  The document gate refuses a new or changed comment line that breaks the rule
+  on identifiers; the lines that carried one when the check was installed, all
+  in edition-registered sources, pass by a fingerprint baseline in
+  `docs/control/comment-baseline.json` that only shrinks: a baselined line that
+  is edited without being fixed fails, and a file outside every evidence
+  edition is never baselined.
 - **Experiments (WO-196, WO-188).** An experiment happens when the work shows
   two credible ways to the same result that differ on a named axis, at any
   point in the order: the executor runs one bounded comparison and records
@@ -5286,7 +5309,9 @@ and generated evidence, including fixtures, manifests and installed guidance.
   before the drift restarts. Merged PR titles show the shape: 5–10 words for
   the first sixteen, 98 by the twentieth after, 12 at the operator's first
   correction, 28 nine PRs later. The defect is the drift, not any particular
-  size. Size every artifact from its content and the standard, never from the
+  size.
+
+  Size every artifact from its content and the standard, never from the
   previous instance; before writing one in a series, compare with the whole
   series and the operator's corrections, not only the newest entry; when the
   last three entries rose monotonically, cut below the series median instead
@@ -5294,23 +5319,33 @@ and generated evidence, including fixtures, manifests and installed guidance.
   measured from the corrected instance. This binds every authored series:
   titles, commit subjects, PR bodies, release notes, verification and
   final-review reports, checklists, receipts, and replies to the operator.
-  The same holds for shape [operator correction, 2026-10-21](../planning/passes/fork-notes-and-operator-questions-2026-10-21.md): an artifact in
-  a series takes its structure from a written standard, a template the
-  tooling seeds or a check that judges the structure, and the previous
-  instance is additional context, never the source; where no standard states
-  a shape, the shape is ad hoc and no later instance is faulted for differing
-  from the last; a drifted predecessor is corrected at its source, the
-  template or the check, not imitated. The pull-request body is the recorded
+
+  The same holds for shape: [What each document says](../../UPSTREAM.md#upstream-pointers)
+  gives every document a role writes its parts, what each part says and the
+  most it holds, and a writer fills them in and adds none. The previous
+  instance is never the source, no finished example is kept to copy, and a
+  form grows only on the operator's word. A document that page does not name
+  takes the form nearest to it, its writer names the gap in a decision, and
+  the next planning pass answers it (operator direction, 2026-12-15, ignored
+  captures SHA-256
+  `ccd117c875809982887e0c4bd0d8a89480aecd4abe54c20ed9df94bfc491ba4c` and
+  `0e8e53f8c678a07ca89420db31a8932cc8d09a656331322b3c0c40d55442b7a7`;
+  [the 2026-10-21 pass](../planning/passes/fork-notes-and-operator-questions-2026-10-21.md)
+  holds the earlier rule).
+
+  A drifted predecessor is corrected at its source, the form or the check, not
+  imitated. The pull-request body is the recorded
   case: `release prepare` seeds `PR.md` with the meter block, the balanced
   example shows prose first and the block last, and the reviewed series
   flipped to prose appended under the block between PR #223 and PR #225 on
   2026-10-19 with no rule changing, then repeated it twice (the 2026-10-21
   pass; WO-227 makes the seed a template and the shape a check).
-- **Answer the operator before acting.** After any operator message, write one
-  short paragraph in visible chat text before the next tool call. Say how you
-  read the message and what changes in the work. When the message arrives
-  alongside a tool result, write the reply alone before the next tool call, as
-  one short sentence under 200 characters, and act on the result afterwards.
+- **Answer the operator before acting.** Say how you read the message and
+  what changes in the work. Reply in visible chat text before the next tool
+  call. A message that opens a turn gets one short paragraph. During the
+  work, write only the reply in one sentence under 200 characters. When it
+  arrives alongside a tool result, answer before acting on the result.
+  [Reply length and delivery](../../UPSTREAM.md#upstream-pointers)
   [Role and prompt controls](../../UPSTREAM.md#upstream-pointers)
   [Replies the host keeps and replaces](../../UPSTREAM.md#upstream-pointers)
 
@@ -5351,13 +5386,134 @@ and generated evidence, including fixtures, manifests and installed guidance.
   form and decides no answer, waiver or rule. For an operator prompt with
   no recorded Stop since the preceding prompt, the hook gives the time of
   its observation, then a reminder to answer everything delivered together
-  once before the next tool call. This shorter context keeps the message's
+  once, in one sentence under 200 characters before the next tool call.
+  This shorter context keeps the message's
   own dispatch, control or quality-pass guidance, the declared daily-use
   figure and any pending measurement advisory. A prompt that opens a turn
-  keeps its facts block. Unequipping the author's `question-pathways`
-  removes the answer reminder and keeps the observation. Codex supplies the rule through the role
-  text. Copilot uses Claude's hook registration and its delivery remains
-  unobserved. [role and prompt controls](../../UPSTREAM.md#upstream-pointers)
+  keeps its facts block. [Role and prompt controls](../../UPSTREAM.md#upstream-pointers)
+
+  When a Claude Code session's own tool call ends, the hook checks
+  prompts recorded after the turn opened and before the call began. It
+  hands over messages still queued in the transcript, in order, with
+  their observation times. Overlapping calls take messages in start
+  order. A matching result in the transcript can close an earlier call
+  even when its end hook never ran.
+  [Call outcomes](../../UPSTREAM.md#upstream-pointers)
+
+  Every call gets this check, whatever else the hook cannot record about
+  it: an MCP call, a failed call, a Read of an image or outside the
+  worktree, a call made below the root, and a result that is a list or
+  plain text. The check comes after the hook's other observations and
+  before its timing row, and a failed observation keeps its own
+  advisory.
+  [Calls the hook cannot otherwise record](../../UPSTREAM.md#upstream-pointers)
+  [Result shapes](../../UPSTREAM.md#upstream-pointers)
+
+  A call leaves the message to the next one when the host runs no end hook
+  for it, as when a rule denies it, when its start has no journal row, or
+  when its hook cannot load, read its input or finish in time. A runtime
+  whose bytes differ from the hook's pins hands nothing over either.
+  [What still waits a call](../../UPSTREAM.md#upstream-pointers)
+  [A runtime that fails its pins](../../UPSTREAM.md#upstream-pointers)
+
+  A user row or a queued-command attachment can deliver a waiting
+  message, and takes the oldest copy waiting in those words. A message
+  that the operator takes back with the Up key leaves a `popAll` row in
+  its words, which ends its wait and delivers nothing. The
+  auto-continuation that Claude Code queues after an API error can arrive
+  as a row the host marks as its own. Other such rows, including a peer's
+  message, deliver nothing. A host-authored row is never a new operator
+  message.
+  [Copies in the same words](../../UPSTREAM.md#upstream-pointers)
+  [Messages taken back](../../UPSTREAM.md#upstream-pointers)
+  [Host rows](../../UPSTREAM.md#upstream-pointers)
+  [Peer rows](../../UPSTREAM.md#upstream-pointers)
+
+  A blocked Stop can send the session back to work. Delivery of an
+  earlier queued message can also start a turn without a new prompt
+  hook. In either case the first prompt recorded during the work is
+  eligible for delivery. A message whose prompt hook has yet to run, or
+  whose enqueue holds no text, remains invisible to the tool hook.
+  [Turn openings](../../UPSTREAM.md#upstream-pointers)
+
+  An interrupt ends a turn without running a Stop hook. The later of
+  the last interrupt and the last accepted Stop bounds the new turn.
+  A queued message can open that turn even if it waited through several
+  turns with no tool call. Claude Code can deliver a waiting message with
+  a call's result, so the hook looks back through those turns to the
+  latest one that made a call.
+  [Queued openings](../../UPSTREAM.md#upstream-pointers)
+  [Later boundaries](../../UPSTREAM.md#upstream-pointers)
+
+  Claude Code drops its queue when a session ends but leaves the old
+  rows in the transcript. On startup, resume or clear, the session hook
+  records a turn reset so that an old enqueue cannot take the delivery
+  of a new message with the same words. Compaction keeps the turn open.
+  If the runtime cannot load under a recovery control, the generated
+  hook writes the reset directly to the session journal. The control
+  response stays the same even if the journal is unavailable.
+  [Session starts](../../UPSTREAM.md#upstream-pointers)
+  [Recovery without a runtime](../../UPSTREAM.md#upstream-pointers)
+
+  A user row that Claude Code marks `queued` shows that the queue opened
+  the turn, whatever words it holds. A queued command runs its prompt
+  hook as it opens the turn, so its receipt is that turn's first. A
+  message still queued behind the command belongs to the turn before, and
+  Claude Code delivers it.
+  [Openings in other words](../../UPSTREAM.md#upstream-pointers)
+
+  Two identical messages can open successive turns, one delivery each.
+  When a queued delivery opens the turn, the hook pairs the remaining
+  deliveries with the queue before excluding older messages from
+  hand-over. A fresh start excludes older enqueues first so a cancelled
+  message cannot take a new message's delivery. A user row marked `typed`
+  can repeat a cancelled message word for word and still open a fresh
+  turn.
+  [Repeated words](../../UPSTREAM.md#upstream-pointers)
+
+  Claude Code runs the prompt hook when the operator types a message.
+  If a queued message opens the turn, its prompt was already recorded
+  in an earlier turn. Its delivery belongs to that earlier message even
+  if the operator types the same words again before the first tool call.
+  Each repeat keeps its own observation time. The hook skips copies
+  delivered before that observation and checks whether the repeat itself
+  was delivered. Claude Code can write the repeat's enqueue on either
+  side of the observation.
+  [One receipt per message](../../UPSTREAM.md#upstream-pointers)
+  [Interrupts and repeats](../../UPSTREAM.md#upstream-pointers)
+
+  A prompt recorded without a transcript position still counts. This
+  happens with runtimes before v1.10.0 and when the session hook stops
+  before it reads the transcript, as when a hold refuses a dispatch
+  phrase. The tool hook then reads from the beginning and places the
+  prompt before the first row stamped later than its journal time. An
+  older stamp shows no order, since Claude Code stamps a delivery with
+  the time its message was typed.
+  [Receipts without a cursor](../../UPSTREAM.md#upstream-pointers)
+  [Placement by time](../../UPSTREAM.md#upstream-pointers)
+
+  A directly typed opening can already have its own user row in this
+  turn. That row accounts for the opening and leaves a later repeat
+  waiting. A delivery before the turn began cannot do that.
+  [Typed openings](../../UPSTREAM.md#upstream-pointers)
+
+  A missing transcript, a task notification or a worker report causes no
+  hand-over. A transcript row that Claude Code is still writing counts as
+  not there yet. A row that was half written when a prompt's hook read the
+  file counts as one that hook did not see, so it can still be that
+  prompt's own. A damaged row hides every message before it.
+  [Rows read in part](../../UPSTREAM.md#upstream-pointers)
+
+  Each receipt identifies the prompt without storing its text. The notice
+  that the host's later copy needs no second answer precedes the message
+  so it stays visible in a preview.
+  [Long messages](../../UPSTREAM.md#upstream-pointers)
+
+  Unequipping `question-pathways` removes the prompt reminder and the
+  answer instructions from the hand-over. The observation, message and
+  notice of later delivery remain. Codex supplies the rule through role
+  text. Copilot shares the hook registration. The hand-over runs only on
+  Claude Code. [Delivery and rule election](../../UPSTREAM.md#upstream-pointers)
 - **When a dispatched session waits.** A session waits at turn end when
   the operator asks it to, when only the operator can clear a block, or
   when a task of its own is running and no other step is available. For

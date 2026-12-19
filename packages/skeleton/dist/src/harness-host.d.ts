@@ -289,6 +289,12 @@ type PromptReceipt = {
     planningStart?: number;
     planningOwner?: boolean;
 };
+declare function sessionJournal(root: string, input: HarnessInput): {
+    path: string;
+    rows: Record<string, any>[];
+    readableFrom: number;
+};
+type SessionJournal = ReturnType<typeof sessionJournal>;
 /** A batch can deliver earlier queued messages before this one. A different
  * direct submission ends the search. Never cross a damaged record or use a
  * second delivery to overrule the first delivery of these words. */
@@ -1116,7 +1122,9 @@ export declare function grantedSessionRoot(path: string, prefix: string): {
  * root gives it; the lines of those that advised are collected in `advised`
  * and joined to the response the call goes on with. A caller that passes
  * its own list also holds those lines when the judgment throws. */
-export declare function evaluateHarnessHook(config: HookConfig, input: HarnessInput, root: string, boundary: typeof feedbackBoundary, moved?: unknown, advised?: AdvisedStops, promptReceipt?: PromptReceipt): Promise<Record<string, unknown>>;
+export declare function evaluateHarnessHook(config: HookConfig, input: HarnessInput, root: string, boundary: typeof feedbackBoundary, moved?: unknown, advised?: AdvisedStops, promptReceipt?: PromptReceipt, observed?: {
+    journal?: SessionJournal;
+}): Promise<Record<string, unknown>>;
 /** The presence heartbeat of a target worktree, whose bundle holds no
  * observer hook: its permission hook records it, after its decision is
  * written, so that a heartbeat that fails or is slow changes nothing the hook
@@ -1126,6 +1134,10 @@ export declare function evaluateHarnessHook(config: HookConfig, input: HarnessIn
  * resident's store named in the environment this does nothing and loads
  * nothing; a heartbeat that fails says so on standard error. */
 export declare function rideHeartbeat(event: string, input: unknown, environment?: Readonly<Record<string, string | undefined>>): Promise<void>;
+/** Journals a hook under operator control and adds any waiting message. */
+export declare function controlledHookAnswer(control: Record<string, unknown>, root: string, value: unknown, config: Pick<HookConfig, "kind" | "compilerPackageVersion" | "runtime" | "unequippedRules">): Record<string, unknown>;
+/** Journals a prompt or a session's start under operator control. */
+export declare function recordControlledSession(root: string, input: HarnessInput): void;
 export declare function runHarnessHook(config: HookConfig, boundary: typeof feedbackBoundary, decodedInput?: unknown, inputText?: string, operatorControl?: unknown): Promise<void>;
 export declare function runCommitMessageHook(config: Pick<HookConfig, "compilerPackageVersion" | "runtime" | "stops"> & {
     readonly policy: CompiledFeedback;
