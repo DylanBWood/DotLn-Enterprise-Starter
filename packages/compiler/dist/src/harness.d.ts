@@ -1,3 +1,4 @@
+export { PUBLISH_HELPERS, orderPublish } from "./publish-helpers.mjs";
 import { type CompiledFeedback, type FeedbackHandler } from "./feedback.js";
 import type { AuthorityEnvelope, AuthorityGrant, CompiledProgram } from "./types.js";
 /** Pure output policy; the host supplies its atomic marker operation.
@@ -335,7 +336,7 @@ export declare function assertHarnessProfile(profile: HarnessProfile): void;
 export declare function lowerToHarness(program: HarnessProgram, feedback: CompiledFeedback, envelope: AuthorityEnvelope, profile: HarnessProfile): HarnessBundle;
 export declare function verifyHarnessBundle(bundle: HarnessBundle): boolean;
 /** The launchpad's own publish helpers by their node spelling: the update
- * and planning publishes (WO-246) and the target publish (WO-257). Claude
+ * and planning publishes and both the order and target branches. Claude
  * Code's auto-mode page says a narrow Bash allow rule is resolved before its
  * classifier and a wildcarded interpreter is suspended; that a rule naming one
  * script after node counts as narrow is an inference, never probed live. No

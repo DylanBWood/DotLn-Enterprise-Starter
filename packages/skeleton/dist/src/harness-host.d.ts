@@ -199,6 +199,7 @@ interface HookConfig {
     readonly tools?: Readonly<Record<string, "read" | "write" | "shell" | "spawn" | "retask" | "stop" | "interaction" | "desktop">>;
 }
 interface ControlView {
+    readonly repositoryId?: string;
     readonly workOrder: string | null;
     readonly workOrderPath: string | null;
     readonly phase: string;
