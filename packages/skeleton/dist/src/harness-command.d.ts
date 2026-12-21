@@ -140,7 +140,7 @@ export declare function shellRedirectTargets(source: string): readonly ShellWrit
 export declare function shellWritePaths(source: string): readonly string[] | null;
 /** Launchpad helpers a phase worker runs from a target worktree with their
  * normal arguments. The hook admits these and the worker's note names them. */
-export declare const drivenHelperScripts: readonly ["sync", "work-orders", "meta", "check-publication", "adjacent-work", "reader"];
+export declare const drivenHelperScripts: readonly ["sync", "work-orders", "meta", "check-publication", "adjacent-work"];
 /** What a launchpad script does when a phase worker or its helper runs it, or
  * null when no driven lane admits the form. `read` changes no launchpad input. `write` does, so it waits for a live gate there. `gate` runs
  * the target's own gate, which a launchpad gate does not hold up. */

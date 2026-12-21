@@ -2,7 +2,7 @@ import { observedSpawnSync as spawnSync } from "./gate-deadlines.mjs";
 import { startDeadline } from "./gate-deadlines.mjs";
 import { timeLimit, timeLimitMiss, timeLimitsDigest } from "./time-limits.mjs";
 import { isKitRoot, packageDirectories, runtimeDirectoryNames, runtimeEntryName, runtimeInfo, runtimeModuleDirectory, runtimePackageNames, runtimeRead, } from "./runtime-inputs.mjs";
-import { createScratchRoot, removeTemporaryPath, } from "./temporary-root-records.mjs";
+import { configuredControlDirectory, createScratchRoot, removeTemporaryPath, } from "./temporary-root-records.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import { tmpdir } from "node:os";
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, realpathSync, renameSync, rmdirSync, statSync, unlinkSync, writeFileSync, } from "node:fs";
@@ -840,6 +840,13 @@ export function codeAttributes(root, revision, paths) {
         removeTemporaryPath(scratch, { recursive: true, force: true });
     }
 }
+// These files supply runtime behavior to product tasks. Their bytes belong
+// in the identity and the same tasks must be able to read them.
+/** @param {string} control */
+export const productControlInputs = (control) => [
+    "docs/control/outward-vocabulary.json",
+    `${control}/document-forms.json`,
+];
 /** Product evidence follows tracked and non-ignored untracked source bytes,
  * independent of staging, reports and generated projections. A path Git marks
  * `dotln-documentation` (the package
@@ -891,9 +898,24 @@ export function gateCodeIdentity(root, revision, { exclude = [] } = {}) {
     for (let index = 0; index + 2 < fields.length; index += 3)
         if (fields[index + 2] === "set")
             excluded.add(fields[index]);
+    // A committed identity must resolve the layout of that commit even if
+    // this checkout has since relocated the control folder.
+    let control = "docs/control";
+    if (entries.some((row) => row.path.endsWith("/document-forms.json"))) {
+        if (!revision)
+            control = configuredControlDirectory(root);
+        else {
+            const config = entries.find((row) => row.path === "dotln.config.json");
+            if (config?.object) {
+                const { roots = {} } = JSON.parse(git(root, ["cat-file", "blob", config.object]));
+                control = roots.control ?? `${roots.docs ?? "docs"}/control`;
+            }
+        }
+    }
+    const controls = productControlInputs(control);
     const selected = entries
         .filter(({ path }) => !prefixes.some((prefix) => path.startsWith(prefix)) &&
-        (path === "docs/control/outward-vocabulary.json" ||
+        (controls.includes(path) ||
             !(/^(?:docs|\.claude|\.agents)\//.test(path) ||
                 /^[^/]+\.md$/i.test(path) ||
                 excluded.has(path))))

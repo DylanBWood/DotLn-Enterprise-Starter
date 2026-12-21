@@ -198,6 +198,8 @@ export declare function latestGateOutcome(root: string, treeHash: string, runIds
  * @param {string} root @param {string|undefined} revision @param {string[]} paths
  * @returns {string} */
 export declare function codeAttributes(root: string, revision: string | undefined, paths: string[]): string;
+/** @param {string} control */
+export declare const productControlInputs: (control: string) => string[];
 /** Product evidence follows tracked and non-ignored untracked source bytes,
  * independent of staging, reports and generated projections. A path Git marks
  * `dotln-documentation` (the package

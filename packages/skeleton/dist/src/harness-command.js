@@ -1125,7 +1125,6 @@ export const drivenHelperScripts = [
     "meta",
     "check-publication",
     "adjacent-work",
-    "reader",
 ];
 const drivenPhaseActions = {
     executor: [
@@ -1165,9 +1164,10 @@ export function drivenCommandEffect(script, args, { role, workOrder }) {
                 ? "read"
                 : null;
         case "release":
-            // The local preparation alone; a preparation that reads origin tags is
-            // the launchpad's own command.
-            return action === "prepare" && args.length === 2 && next === "--local"
+            // Preparation stays local. Rendering is limited to the active order.
+            return args.length === 2 &&
+                ((action === "prepare" && next === "--local") ||
+                    (action === "render" && next === workOrder))
                 ? "write"
                 : null;
         case "target-gate":
@@ -1198,9 +1198,6 @@ export function drivenCommandEffect(script, args, { role, workOrder }) {
                 : null;
         case "check-publication":
             return "read";
-        case "reader":
-            // A score with options records it in a tracked file.
-            return action === "score" && args.length > 1 ? "write" : "read";
         case "adjacent-work":
             return action === "list" ? "read" : "write";
         default:
