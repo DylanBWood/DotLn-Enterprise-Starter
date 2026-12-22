@@ -13,11 +13,12 @@
  * each turn. Only a session whose prompt hook has been observed releases, so a
  * host that delivers no prompt event keeps the reservation until completion.
  * A `resume:` or `planning:` line makes the session's lane in a checkout
- * that has none yet.
+ * that has none yet. While a recovery control is open, the hook gives the
+ * control's answer, journals a prompt and does nothing else.
  * Missing observations leave native stopping available.
  * @param {Record<string, any>} input
  * @param {typeof import('./operator-control.mjs').operatorControl} operatorControl
- * @param {(prompt: string) => { prefix: string | null, prefixLine: number | null, class: string }} [classify]
+ * @param {(prompt: string) => { prefix: string | null, prefixLine: number | null, class: string, phrase?: string }} [classify]
  * @param {(root: string) => Promise<Record<string, any> | null>} [loadRuntime]
  * @param {(session: { intent?: string, role?: string }) => string} [phaseOf]
  *   The harness's own phase resolver, so both journal writers name a phase alike.
@@ -35,7 +36,9 @@ export async function codexContinuation(input, operatorControl, classify, loadRu
         return {};
     // Recovery controls remain usable without Git, a build, or saved task state.
     const control = await operatorControl(input, event);
-    if (control && !/ordinary workflow checks resume/.test(control.systemMessage))
+    const recovering = control !== null &&
+        !/ordinary workflow checks resume/.test(control.systemMessage);
+    if (recovering && event !== "UserPromptSubmit")
         return event === "SessionStart"
             ? {
                 ...control,
@@ -186,23 +189,26 @@ export async function codexContinuation(input, operatorControl, classify, loadRu
         // for a compaction to restore, and a resumed turn reserves its writer.
         // Each step fails alone, so a lost capture never costs the writer and an
         // unreadable state never withholds the operator's prompt.
-        let dispatched = false;
+        const prompt = typeof input.prompt === "string" ? input.prompt : "";
+        /** @type {ReturnType<NonNullable<typeof classify>>} */
+        let form = { prefix: null, prefixLine: null, class: "unclassified" };
         try {
-            dispatched =
-                typeof classify === "function" &&
-                    ["resume:", "planning:"].includes(classify(typeof input.prompt === "string" ? input.prompt : "")
-                        .prefix ?? "");
+            if (typeof classify === "function")
+                form = classify(prompt);
         }
         catch {
             // An unread line makes no lane; one that stands is still read.
         }
+        const messageDigest = digest(prompt);
         let found = null;
         /** @type {Record<string, any> | null} */
         let session = null;
         try {
             // A dispatch line makes the lane in a checkout that has none yet, so
             // the session it starts is journaled from its first line.
-            found = lane({ create: dispatched });
+            found = lane({
+                create: ["resume:", "planning:"].includes(form.prefix ?? ""),
+            });
             if (found)
                 session = read(join(found.directory, `${key}.json`));
         }
@@ -217,7 +223,19 @@ export async function codexContinuation(input, operatorControl, classify, loadRu
         if (!session ||
             (!planning && !/^WO-\d{3}$/.test(session.workOrder ?? ""))) {
             try {
-                append(journal, { event, codexPromptObserved: true });
+                // A lifecycle phrase is named, so that the command it asks for finds
+                // the operator's sending in a session that has no order yet.
+                append(journal, {
+                    event,
+                    codexPromptObserved: true,
+                    ...(form.phrase
+                        ? {
+                            source: "codex-prompt-hook",
+                            phrase: form.phrase,
+                            digest: messageDigest,
+                        }
+                        : {}),
+                });
             }
             catch {
                 // The marker only admits a later stop's release; without it the
@@ -225,11 +243,6 @@ export async function codexContinuation(input, operatorControl, classify, loadRu
             }
             return control ?? {};
         }
-        const prompt = typeof input.prompt === "string" ? input.prompt : "";
-        const form = typeof classify === "function"
-            ? classify(prompt)
-            : { prefix: null, prefixLine: null, class: "unclassified" };
-        const messageDigest = digest(prompt);
         try {
             append(journal, {
                 event,
@@ -255,7 +268,7 @@ export async function codexContinuation(input, operatorControl, classify, loadRu
             // The journal row is an observation; the capture and the writer remain.
         }
         // Planning needs the host's message digest. It has no order to restore.
-        if (planning)
+        if (planning || recovering)
             return control ?? {};
         try {
             // The text itself stays out of the metadata journal, in its own lane

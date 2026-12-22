@@ -34,13 +34,15 @@ export declare function harnessPromptLine(prompt: string | undefined): {
  * it; otherwise a message that ends in a question mark is a `question`, and
  * any other is `unclassified`. An interrogative opening alone ("Do not ...",
  * "Can you ...") makes no question, and a question may still ask for an
- * action. The function is self-contained so the generated Codex hook embeds
- * it with the line reader it is given.
+ * action. A line that dispatches a lifecycle phrase is also named by it, as
+ * the dispatch reads that line with the same `names`. The generated Codex
+ * hook embeds the function beside the two readers it calls.
  */
-export declare function operatorMessageClass(prompt: string | undefined, promptLine?: typeof harnessPromptLine): {
+export declare function operatorMessageClass(prompt: string | undefined, names?: readonly string[]): {
     prefix: string | null;
     prefixLine: number | null;
     class: string;
+    phrase?: string;
     leadingElement?: string;
 };
 /**
@@ -235,8 +237,8 @@ export interface HarnessProgram {
     readonly worker?: HarnessWorker;
     readonly workers?: readonly HarnessWorker[];
     /** The names an operator may close a dispatch line with: the instance's
-     * workers and models, supplied by the emitter. The session hook reads them
-     * to tell where the lifecycle phrase ends. */
+     * workers and models, supplied by the emitter. Every prompt hook reads
+     * them to tell where the lifecycle phrase ends. */
     readonly workerNames?: readonly string[];
 }
 /** The levels below refuse that a root gives its stops, by stop id. */
@@ -377,7 +379,7 @@ export declare const HARNESS_REFUSALS: readonly [{
     readonly id: "dispatch-bound";
     readonly stop: "dispatch-bound";
     readonly source: "WO-234";
-    readonly clause: "refuses a complete gate, bounded probe or worker launch past the dispatch bound, naming analysis: and the operator's accept-overrun route";
+    readonly clause: "refuses a complete gate, bounded probe or worker launch past the dispatch bound, naming how the operator continues it: by saying so, recorded with accept-overrun, or, in a phase of an order, by sending its lifecycle phrase again";
 }, {
     readonly id: "desktop-control";
     readonly stop: "desktop-control";

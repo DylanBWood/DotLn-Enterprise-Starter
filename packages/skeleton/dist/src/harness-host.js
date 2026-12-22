@@ -886,7 +886,11 @@ async function observeCliDispatch(root, input, session) {
         },
     };
     const contract = contracts[pending.action];
-    const appended = events.slice(pending.eventCount);
+    // A dispatch past its bound first records the operator's phrase as the
+    // acceptance; what it appends as a dispatch follows that.
+    const appended = events
+        .slice(pending.eventCount)
+        .filter((event) => event.type !== "DispatchBoundAccepted");
     if (control.phase !== contract.phase ||
         (contract.request &&
             (appended.length !== 1 ||
@@ -942,7 +946,7 @@ async function observeCliDispatch(root, input, session) {
 function recordDispatch(root, input, control, intent, role, tools, session, boundary, 
 // The two stops a dispatch can meet answer at this root's levels; what
 // the lifecycle command itself declines is reported as it always was.
-config = { event: "UserPromptSubmit" }, advised = []) {
+config = { event: "UserPromptSubmit" }, advised = [], promptReceipt = {}) {
     const dispatch = phraseDispatches[intent];
     if (!dispatch || !Array.isArray(control.legalNextActions))
         return null;
@@ -970,12 +974,37 @@ config = { event: "UserPromptSubmit" }, advised = []) {
         const facts = policy
             ? writerIsolationFacts(root, invocation, session, input)
             : null;
+        const source = promptSource(input);
         const lifecycle = () => spawnSync(process.execPath, [join(root, "scripts/resume.mjs"), dispatch.action], {
             cwd: root,
             encoding: "utf8",
+            // The command reads this session's journal, by the session's own
+            // variable, which the host need not give a prompt hook.
+            env: {
+                ...process.env,
+                [source === "copilot-prompt-hook"
+                    ? "COPILOT_AGENT_SESSION_ID"
+                    : "CLAUDE_CODE_SESSION_ID"]: input.session_id,
+            },
             timeout: 12_000,
             maxBuffer: 4 * 1024 * 1024,
         });
+        // The phrase is on record before the command it asks for, which may read
+        // it as the operator's answer to a stop at the bound. The message's own
+        // row waits for the dispatch's result and names this moment.
+        try {
+            const phraseAt = new Date().toISOString();
+            record(root, input, {
+                recordedAt: phraseAt,
+                source,
+                phrase: intent,
+                digest: textDigest(input.prompt ?? ""),
+            });
+            promptReceipt.phraseAt = phraseAt;
+        }
+        catch {
+            // Without the row the command finds no phrase and its bound stands.
+        }
         let run;
         try {
             run = policy && facts ? boundary(policy, facts, lifecycle) : lifecycle();
@@ -1091,6 +1120,9 @@ const record = (root, input, value) => {
         ...(input.agent_id && input.hook_event_name === "PreToolUse"
             ? { workerCall: true }
             : {}),
+        // The worker a row belongs to, as a digest: its calls and its stop carry
+        // the same one, so a reader tells one worker's rows from another's.
+        ...(input.agent_id ? { worker: callDigest(input.agent_id) } : {}),
         // The call a tool row belongs to, as a digest: a call's start rows and
         // end rows carry the same one, so a reader pairs them exactly.
         ...(input.tool_name &&
@@ -1978,9 +2010,11 @@ export function planningPromptDelivery(session, observation, words) {
         return;
     }
 }
-export function recordOperatorMessage(root, input, source = harnessInputHarness(input) === "copilot-cli"
+/** The journal's name for the hook that delivered a prompt. */
+const promptSource = (input) => harnessInputHarness(input) === "copilot-cli"
     ? "copilot-prompt-hook"
-    : "claude-prompt-hook", workerNames = [], receipt, 
+    : "claude-prompt-hook";
+export function recordOperatorMessage(root, input, source = promptSource(input), workerNames = [], receipt, 
 // The dispatch's start, where the row opens it (bindDispatchBound).
 opensDispatch) {
     if (input.hook_event_name !== "UserPromptSubmit" ||
@@ -1992,7 +2026,7 @@ opensDispatch) {
     // Constrained metadata, never prompt, input or reason prose: the class is
     // read from the message's form (its prefix or closing question mark), not
     // from what it means.
-    const classified = operatorMessageClass(input.prompt);
+    const classified = operatorMessageClass(input.prompt, workerNames);
     let dispatchOnly;
     if (classified.prefix === "resume:") {
         const line = harnessPromptLine(input.prompt);
@@ -2053,6 +2087,7 @@ opensDispatch) {
         ...(dispatchOnly === undefined ? {} : { dispatchOnly }),
         digest: textDigest(input.prompt),
         bytes: Buffer.byteLength(input.prompt),
+        ...(receipt?.phraseAt ? { phraseAt: receipt.phraseAt } : {}),
         ...(opensDispatch ? { opensDispatch } : {}),
     });
 }
@@ -6774,7 +6809,7 @@ async function evaluateExistingHarnessHook(config, input, root, boundary, outsid
                 : harnessControl(root);
             const dispatched = auxiliary
                 ? null
-                : recordDispatch(root, input, control, intent, role.name, config.tools, session, boundary, config, advised);
+                : recordDispatch(root, input, control, intent, role.name, config.tools, session, boundary, config, advised, promptReceipt);
             if (dispatched && "refusal" in dispatched)
                 return protocolRefusal(config.event, dispatched.refusal);
             if (dispatched) {
@@ -7751,11 +7786,11 @@ export function controlledHookAnswer(control, root, value, config) {
     return answer;
 }
 /** Journals a prompt or a session's start under operator control. */
-export function recordControlledSession(root, input) {
+export function recordControlledSession(root, input, workerNames = []) {
     if (startsSession(input))
         record(root, input, { turnReset: true, hookTiming: hookTiming("session") });
     else
-        recordOperatorMessage(root, input);
+        recordOperatorMessage(root, input, undefined, workerNames);
 }
 export async function runHarnessHook(config, boundary, decodedInput, inputText, operatorControl) {
     const overrideExit = operatorOverrideExit(operatorControl);
@@ -7867,9 +7902,7 @@ export async function runHarnessHook(config, boundary, decodedInput, inputText, 
                 response = withHeldMessages(response, observed.root, observed.input, observed.journal, config.unequippedRules);
             if (config.kind === "session") {
                 try {
-                    recordOperatorMessage(observed.root, observed.input, harnessInputHarness(observed.input) === "copilot-cli"
-                        ? "copilot-prompt-hook"
-                        : "claude-prompt-hook", config.workerNames, promptReceipt);
+                    recordOperatorMessage(observed.root, observed.input, promptSource(observed.input), config.workerNames, promptReceipt);
                 }
                 catch {
                     // Journaling failure cannot withhold the operator's prompt.

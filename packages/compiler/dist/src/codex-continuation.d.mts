@@ -13,11 +13,12 @@
  * each turn. Only a session whose prompt hook has been observed releases, so a
  * host that delivers no prompt event keeps the reservation until completion.
  * A `resume:` or `planning:` line makes the session's lane in a checkout
- * that has none yet.
+ * that has none yet. While a recovery control is open, the hook gives the
+ * control's answer, journals a prompt and does nothing else.
  * Missing observations leave native stopping available.
  * @param {Record<string, any>} input
  * @param {typeof import('./operator-control.mjs').operatorControl} operatorControl
- * @param {(prompt: string) => { prefix: string | null, prefixLine: number | null, class: string }} [classify]
+ * @param {(prompt: string) => { prefix: string | null, prefixLine: number | null, class: string, phrase?: string }} [classify]
  * @param {(root: string) => Promise<Record<string, any> | null>} [loadRuntime]
  * @param {(session: { intent?: string, role?: string }) => string} [phaseOf]
  *   The harness's own phase resolver, so both journal writers name a phase alike.
@@ -27,6 +28,7 @@ export declare function codexContinuation(input: Record<string, any>, operatorCo
     prefix: string | null;
     prefixLine: number | null;
     class: string;
+    phrase?: string;
 }, loadRuntime?: (root: string) => Promise<Record<string, any> | null>, phaseOf?: (session: {
     intent?: string;
     role?: string;

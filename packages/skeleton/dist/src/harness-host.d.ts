@@ -285,6 +285,8 @@ type PromptCursor = {
     position: number;
 };
 type PromptReceipt = {
+    /** When the phrase of a dispatch was journaled, ahead of its command. */
+    phraseAt?: string;
     route?: ReturnType<typeof promptRoute>;
     cursor?: PromptCursor;
     planningStart?: number;
@@ -1147,7 +1149,7 @@ export declare function rideHeartbeat(event: string, input: unknown, environment
 /** Journals a hook under operator control and adds any waiting message. */
 export declare function controlledHookAnswer(control: Record<string, unknown>, root: string, value: unknown, config: Pick<HookConfig, "kind" | "compilerPackageVersion" | "runtime" | "unequippedRules">): Record<string, unknown>;
 /** Journals a prompt or a session's start under operator control. */
-export declare function recordControlledSession(root: string, input: HarnessInput): void;
+export declare function recordControlledSession(root: string, input: HarnessInput, workerNames?: readonly string[]): void;
 export declare function runHarnessHook(config: HookConfig, boundary: typeof feedbackBoundary, decodedInput?: unknown, inputText?: string, operatorControl?: unknown): Promise<void>;
 export declare function runCommitMessageHook(config: Pick<HookConfig, "compilerPackageVersion" | "runtime" | "stops"> & {
     readonly policy: CompiledFeedback;
