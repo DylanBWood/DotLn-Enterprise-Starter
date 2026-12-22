@@ -14,8 +14,8 @@ Links marked Core evidence in the source lead to Upstream pointers in this expor
 An update can retain locally modified files at their prior manifest hashes;
 its dated output lists those exceptions to this source commit.
 
-- **Commit:** `ba2a2e7aff2abfe34cb7d3258f44f40b5e1f0de9`
-- **Tag:** `v1.18.0`
+- **Commit:** `8bcfe62c37d6a1798d53acbd7ae8453e5e453654`
+- **Tag:** `v1.18.1`
 - **Remote:** `github.com/DylanBWood/DotLn`
 - **Manifest:** `KIT-MANIFEST.json` (schema 1; 1141 files with SHA-256)
 - **License files carried:** `LICENSE`, `LICENSE-docs`, `NOTICE`
@@ -129,175 +129,176 @@ block is checked by `node scripts/harness.mjs check` through the listed
 
 Core documents the kit does not carry, at the commit above:
 
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/product/00-vision.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/product/01-principles.md` — a product document the kit points to and does not carry
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/product/02-domain-model.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/product/03-architecture.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/product/04-interfaces.md` — a product document the kit points to and does not carry
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/product/05-pattern-library.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/product/06-roadmap.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/product/09-audit-resilience-privacy.md` — a product document the kit points to and does not carry
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/product/10-ir-compatibility.md` — a product document the kit points to and does not carry
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/product/11-proteino.md` — a product document the kit points to and does not carry
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/product/11-protino.md` — a product document the kit points to and does not carry
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/product/12-workstream-application.md` — a product document the kit points to and does not carry
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/product/13-uifa-roles.md` — referenced by `docs/PLAYBOOK.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/product/feature-configuration.md` — a product document the kit points to and does not carry
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/publication/base-outline.md` — referenced by `docs/publication/implementation-overlay-template.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/publication/audience-status-index.md` — the audience and status index of the product documents
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/LEGAL.md` — the license posture, the pinned license hashes and the remaining distribution gates
-- `DylanBWood/DotLn@ba2a2e7aff2a CONTRIBUTING.md` — outbound licenses, the sign-off rule and the clean-room boundary
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/AI-HARNESS-SECURITY.md` — the operator record the sanitized harness-security template is derived from
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/decisions/0006-platform-mechanisms-instance-doctrine.md` — the platform and instance boundary this kit makes physical
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/decisions/0007-presence-is-a-policy-input.md` — presence as a policy input with no universal direction
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-242/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-258/decisions.md` — referenced by `docs/product/operator-reference.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-259/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-290/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-276/decisions.md` — referenced by `docs/product/operator-reference.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-298/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-287/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-289/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-342/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-297/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/whole-plan-and-codebase-review-2026-11-09.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-316/decisions.md` — referenced by `docs/KIT.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-343/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-353/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-284/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-281/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-294/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-300/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-260/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-292/decisions.md` — referenced by `docs/KIT.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-344/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-301/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-282/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-354/decisions.md` — referenced by `docs/product/15-what-each-document-says.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-318/decisions.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-293/decisions.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-146/qualification.md` — referenced by `docs/PLAYBOOK.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/instance/entropy-reducer/README.md` — referenced by `docs/PLAYBOOK.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/decisions/0003-personal-ai-harness-security.md` — referenced by `docs/PLAYBOOK.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/refutations/README.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/README.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/HISTORY.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/work-order-map.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/concurrent-work-orders-plan.md` — referenced by `docs/PLAYBOOK.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/critical-path-2026-09-08.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/vision-into-use-2026-09-17.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/the-kit-stops-no-work-2026-11-16.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-043/ideation-commands-and-usage.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-247/decisions.md` — referenced by `docs/product/operator-reference.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-247/codex-close-refusal.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-192/native-qualification.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-192/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-192/host-probe.json` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-130/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-257/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-100/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-069/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-241/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-291/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-198-a-worktree-gate-names-what-moved.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-041/ideation.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/r1-replan-2026-09-16.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-079-worktree-sync.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-157-closeout-followups.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-243/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-254/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-252/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/off-ramps-5s-entropy-2026-09-25.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-131/ideation.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-158-lifecycle-off-ramps.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-249-criteria-judge-the-product.md` — referenced by `docs/product/08-publication-compiler.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/orders-end-on-what-the-tree-shows-2026-12-06.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-157/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-219/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-158/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-116/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-202/commands-final.json` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/entropy-review-002-2026-09-22.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/execution-guide-record.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/onesie-twosie-followup-drain-2026-09-27.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/control/documents.json` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/document-contract-and-release-close-2026-10-28.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-238/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/standard-pass-instance-returns-2026-12-13.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/the-kit-stops-no-work-2026-11-16-critic-of-the-critic-brief.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-246/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-139/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-118/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/v1-0-0-instance-returns-and-followups-2026-11-14.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-172/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/standard-pass-2026-10-02.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/machinery-reset-2026-10-07.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/standard-pass-2026-10-13.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/standard-pass-2026-10-19.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/entropy-review-007-2026-10-20.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/fork-returns-and-review-lint-2026-10-25.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-275-a-new-instance-starts-on-claude-alone-and-tells-its-operator-what-to-type.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/git-2-31-support-and-fork-returns-2026-11-08.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-260-the-kit-runs-on-git-2-31.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/the-kit-keeps-working-2026-11-23.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/fork-blocks-close-residue-reviews-criteria-desktop-opt-in-2026-11-01.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/the-kit-stops-no-work-2026-11-16-wo-276-form-study.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-255/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/recurring-failures-and-queue-drain-2026-11-03.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/kit-guide-home-fork-block-and-drive-returns-2026-10-31.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/node24-features-config-plan-first-no-work-stream-2026-10-30.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/followups.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/outstanding-cleanup-2026-09-19.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-136-authority-enforcement-boundary.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-137-local-runner-readiness.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-138-local-model-role-qualification.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-253/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-239/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-237/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-064/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/control/document-moves.json` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-189/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-187-verification-attacks-and-reviews.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-187/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-301-a-handoff-and-a-judgment-are-records-the-command-validates-phaseresult-v1.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-250-reviews-converge-and-every-worker-counts.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/fork-returns-and-review-batches-2026-11-06.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-235/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/standard-pass-2026-10-11.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-063/implementation.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/work-order-index-activation-2026-09-04.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-335/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-341/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/fork-notes-and-operator-questions-2026-10-21.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-126/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-132/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-248/decisions.md` — referenced by `docs/product/08-publication-compiler.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-044/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-054/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-142/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/machinery-stand-down-2026-09-15.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-132-machinery-stand-down.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-251/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-250/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-133/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-054/codex-continuation.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-173/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-140/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-126/build-comparison.json` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-127/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-115/scheduling-comparison.json` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-229/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-222/README.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/architecture/gate-execution.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-216/README.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-247/native-qualification.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-090/README.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-126-process-debt.md` — referenced by `docs/product/08-publication-compiler.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/data-is-the-record-2026-11-25.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/data-is-the-record-2026-11-25-census.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/final-reviews/WO-318/FINAL-001.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/orders-return-on-what-a-writer-wrote-2026-12-18.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/archive/data-is-the-record-2026-11-25` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/planning/passes/every-document-says-what-it-holds-2026-12-15.md` — referenced by `docs/product/15-what-each-document-says.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/work-orders/WO-355-code-has-one-standard-and-a-check-holds-every-changed-line-to-it.md` — referenced by `docs/product/15-what-each-document-says.md`; not carried in this instance
-- `DylanBWood/DotLn@ba2a2e7aff2a docs/evidence/WO-043/decisions.md` — referenced by `docs/product/operator-reference.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/product/00-vision.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/product/01-principles.md` — a product document the kit points to and does not carry
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/product/02-domain-model.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/product/03-architecture.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/product/04-interfaces.md` — a product document the kit points to and does not carry
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/product/05-pattern-library.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/product/06-roadmap.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/product/09-audit-resilience-privacy.md` — a product document the kit points to and does not carry
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/product/10-ir-compatibility.md` — a product document the kit points to and does not carry
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/product/11-proteino.md` — a product document the kit points to and does not carry
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/product/11-protino.md` — a product document the kit points to and does not carry
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/product/12-workstream-application.md` — a product document the kit points to and does not carry
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/product/13-uifa-roles.md` — referenced by `docs/PLAYBOOK.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/product/feature-configuration.md` — a product document the kit points to and does not carry
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/publication/base-outline.md` — referenced by `docs/publication/implementation-overlay-template.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/publication/audience-status-index.md` — the audience and status index of the product documents
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/LEGAL.md` — the license posture, the pinned license hashes and the remaining distribution gates
+- `DylanBWood/DotLn@8bcfe62c37d6 CONTRIBUTING.md` — outbound licenses, the sign-off rule and the clean-room boundary
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/AI-HARNESS-SECURITY.md` — the operator record the sanitized harness-security template is derived from
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/decisions/0006-platform-mechanisms-instance-doctrine.md` — the platform and instance boundary this kit makes physical
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/decisions/0007-presence-is-a-policy-input.md` — presence as a policy input with no universal direction
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-242/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-258/decisions.md` — referenced by `docs/product/operator-reference.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-259/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-290/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-276/decisions.md` — referenced by `docs/product/operator-reference.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-298/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-287/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-289/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-342/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-297/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/whole-plan-and-codebase-review-2026-11-09.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-316/decisions.md` — referenced by `docs/KIT.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-343/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-353/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-284/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-281/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/the-line-serves-the-focus-2026-12-21.md` — referenced by `docs/product/15-what-each-document-says.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-294/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-300/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-260/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-292/decisions.md` — referenced by `docs/KIT.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-344/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-301/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-351/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-282/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-354/decisions.md` — referenced by `docs/product/15-what-each-document-says.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-318/decisions.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-293/decisions.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-146/qualification.md` — referenced by `docs/PLAYBOOK.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/instance/entropy-reducer/README.md` — referenced by `docs/PLAYBOOK.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/decisions/0003-personal-ai-harness-security.md` — referenced by `docs/PLAYBOOK.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/refutations/README.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/README.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/HISTORY.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/work-order-map.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/concurrent-work-orders-plan.md` — referenced by `docs/PLAYBOOK.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/critical-path-2026-09-08.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/vision-into-use-2026-09-17.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/the-kit-stops-no-work-2026-11-16.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-043/ideation-commands-and-usage.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-247/decisions.md` — referenced by `docs/product/operator-reference.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-247/codex-close-refusal.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-192/native-qualification.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-192/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-192/host-probe.json` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-130/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-257/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-100/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-069/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-241/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-291/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-198-a-worktree-gate-names-what-moved.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-041/ideation.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/r1-replan-2026-09-16.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-079-worktree-sync.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-157-closeout-followups.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-243/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-254/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-252/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/off-ramps-5s-entropy-2026-09-25.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-131/ideation.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-158-lifecycle-off-ramps.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-249-criteria-judge-the-product.md` — referenced by `docs/product/08-publication-compiler.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/orders-end-on-what-the-tree-shows-2026-12-06.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-157/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-219/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-158/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-116/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-202/commands-final.json` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/entropy-review-002-2026-09-22.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/execution-guide-record.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/onesie-twosie-followup-drain-2026-09-27.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/control/documents.json` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/document-contract-and-release-close-2026-10-28.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-238/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/standard-pass-instance-returns-2026-12-13.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/the-kit-stops-no-work-2026-11-16-critic-of-the-critic-brief.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-246/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-139/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-118/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/v1-0-0-instance-returns-and-followups-2026-11-14.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-172/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/standard-pass-2026-10-02.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/machinery-reset-2026-10-07.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/standard-pass-2026-10-13.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/standard-pass-2026-10-19.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/entropy-review-007-2026-10-20.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/fork-returns-and-review-lint-2026-10-25.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-275-a-new-instance-starts-on-claude-alone-and-tells-its-operator-what-to-type.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/git-2-31-support-and-fork-returns-2026-11-08.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-260-the-kit-runs-on-git-2-31.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/the-kit-keeps-working-2026-11-23.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/fork-blocks-close-residue-reviews-criteria-desktop-opt-in-2026-11-01.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/the-kit-stops-no-work-2026-11-16-wo-276-form-study.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-255/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/recurring-failures-and-queue-drain-2026-11-03.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/kit-guide-home-fork-block-and-drive-returns-2026-10-31.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/node24-features-config-plan-first-no-work-stream-2026-10-30.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/followups.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/outstanding-cleanup-2026-09-19.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-136-authority-enforcement-boundary.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-137-local-runner-readiness.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-138-local-model-role-qualification.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-253/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-239/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-237/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-064/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/control/document-moves.json` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-189/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-187-verification-attacks-and-reviews.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-187/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-301-a-handoff-and-a-judgment-are-records-the-command-validates-phaseresult-v1.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-250-reviews-converge-and-every-worker-counts.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/fork-returns-and-review-batches-2026-11-06.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-235/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/standard-pass-2026-10-11.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-063/implementation.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/work-order-index-activation-2026-09-04.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-335/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-341/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/fork-notes-and-operator-questions-2026-10-21.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-126/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-132/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-248/decisions.md` — referenced by `docs/product/08-publication-compiler.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-044/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-054/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-142/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/machinery-stand-down-2026-09-15.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-132-machinery-stand-down.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-251/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-250/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-133/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-054/codex-continuation.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-173/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-140/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-126/build-comparison.json` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-127/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-115/scheduling-comparison.json` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-229/decisions.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-222/README.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/architecture/gate-execution.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-216/README.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-247/native-qualification.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-090/README.md` — referenced by `docs/product/07-execution-guide.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/work-orders/WO-126-process-debt.md` — referenced by `docs/product/08-publication-compiler.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/data-is-the-record-2026-11-25.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/data-is-the-record-2026-11-25-census.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/final-reviews/WO-318/FINAL-001.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/orders-return-on-what-a-writer-wrote-2026-12-18.md` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/archive/data-is-the-record-2026-11-25` — referenced by `docs/product/14-how-work-runs.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/planning/passes/every-document-says-what-it-holds-2026-12-15.md` — referenced by `docs/product/15-what-each-document-says.md`; not carried in this instance
+- `DylanBWood/DotLn@8bcfe62c37d6 docs/evidence/WO-043/decisions.md` — referenced by `docs/product/operator-reference.md`; not carried in this instance

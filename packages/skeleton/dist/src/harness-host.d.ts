@@ -1093,6 +1093,15 @@ type AdvisedStops = string[];
 export declare const BOOTSTRAP_HATCH_TEXT = "Run node scripts/bootstrap.mjs to prepare this worktree; host permissions decide tool access.";
 export declare const GATE_STOP_TEXT: string;
 export declare const harnessSessionScratch: (sessionId: string) => string;
+/** The process whose life bounds what a session keeps between its turns: its
+ * host, never the command that ran, and none where no host is verified. */
+export declare function sessionHostIdentity(root: string): {
+    pid: number;
+    birth: string | null;
+} | {
+    pid: null;
+    birth: null;
+};
 /**
  * WO-168 (WO-166-D015): a printed scratch path exists. Every place that
  * prints or returns the path creates the directory first, mode 0700; an

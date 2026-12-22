@@ -26,8 +26,8 @@ export declare function taskNotice(notice: string, invoked: (invocationKey: stri
     status: string | undefined;
 };
 /** Whether a journal's rows hold the dispatch of the task under `key` and no
- * end of it observed before `before`, a time in milliseconds. An end whose
- * time cannot be read counts as an earlier one. */
+ * end of its current turn observed before `before`, a time in milliseconds.
+ * An end whose time cannot be read counts as an earlier one. */
 export declare function taskOpenBefore(rows: readonly Row[], key: string, before: number): boolean;
 export declare function observeBackgroundTool(tool: string, input: Row, output: Row, at: string, invocationId?: string, agentId?: string): Row | null;
 export declare function observedFacts(root: string, scope: ObservationScope, now?: string): {

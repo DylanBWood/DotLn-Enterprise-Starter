@@ -1334,7 +1334,8 @@ Three features have conditions of their own:
   no emit.
   - _When it asks._ A session dispatched to execute, repair, verify or
     review sometimes ends a turn with its dispatch unfinished. Where no
-    task of its own is running, and all you wrote in that turn was a
+    task of its own is running, a worker it resumed by message included,
+    and all you wrote in that turn was a
     question or a `conversation only:` message, or nothing, the hook asks
     the host to continue the turn. It asks once in a dispatch. A turn you
     wrote anything else in ends as before: you may have told the session
@@ -1799,6 +1800,7 @@ In this section:
 - [The seeds a pass reads](#the-seeds-a-pass-reads)
 - [Planning inputs a fresh instance lacks](#planning-inputs-a-fresh-instance-lacks)
 - [Study a large target an area at a time](#study-a-large-target-an-area-at-a-time)
+- [Add tests or consumer documentation to an application](#add-tests-or-consumer-documentation-to-an-application)
 - [Publish a pass into a target](#publish-a-pass-into-a-target)
 
 ### Run the first pass
@@ -2053,6 +2055,14 @@ Nothing leaves this instance on its own. An instance still asks core only
 for what stops its next order and has no working route here, each entry says
 whether it does, and what to paraphrase to a core planning pass or send is
 the operator's choice.
+
+Core answers what it was sent in two places. What ships is in the release
+that carries it: set `answered` to that version once this instance has taken
+it. What core declined or put off is in its planning documents, under
+_Declined_, with the reason and what reopens it. `UPSTREAM.md` names core's
+repository and commit, and those documents stand there under
+`docs/planning/passes/`. Such an entry keeps `answered` at `null` and the
+route it records.
 
 <!-- operator-commands tell-core: Read the instance's `FOR-CORE.md`, where its final reviews and planning passes write what the kit got wrong or made hard. Each entry says which kit version it met, whether it stops the instance's next order and whether a release has answered it. Paraphrase the entries you choose into a core planning pass, or send them yourself: nothing leaves the instance unless you carry it. A file that holds only the form of an entry has nothing to send. If the document gate refuses the file, it names the entry and the field to mend. -->
 ```sh
@@ -2337,6 +2347,45 @@ Who judges the note:
 
 Decisions:
 [area notes beside a target's profile](evidence/WO-276/decisions.md#wo-276-d086--part-l-as-built-area-notes-beside-a-targets-profile-read-by-the-document-check-and-the-briefing-and-one-sentence-in-three-roles).
+
+### Add tests or consumer documentation to an application
+
+An order on a registered repository can add tests to the application, or
+pages for the people who use it. Name the area and what its users rely on
+in a planning dispatch here, and the pass cuts the orders. Each runs and
+publishes like any other target order.
+
+Such an order needs a way to show that what it adds is worth having. The
+target gate reports whether the application's own commands pass, and they
+pass with a test that asserts nothing and with a page whose example shows a
+wrong value. In a small application whose fault takes a discount twice:
+
+| What the order added | The application's code | The application's tests |
+| --- | --- | --- |
+| A test that calls the discount and asserts nothing | takes it twice | pass |
+| A test that asserts the discounted total | takes it twice | fail |
+| A page that shows a wrong total, which no test runs | sound | pass |
+| The same page, its example run by a test | sound | fail |
+
+The pass cuts it this way:
+
+1. Study the area first, so that its note holds each rule the code follows
+   and the file that shows it
+   ([Study a large target an area at a time](#study-a-large-target-an-area-at-a-time)).
+2. Give each criterion one behavior a user relies on, the test that holds
+   it, and one fault: a small change to the application that breaks that
+   behavior. The test passes without the fault and fails with it. That is
+   the control every criterion has
+   ([How work runs](product/14-how-work-runs.md#2-what-a-criterion-is)).
+3. Plant the fault in a scratch copy of the target. A target gate that finds
+   its target's own tree changed does not pass.
+4. For a page, have one command of the target gate run each example and
+   compare the result with the value the page shows. It fails on an example
+   it cannot run, so that none is passed over in silence. Where the
+   application has no such command, the first order adds it.
+
+Evidence:
+[the run behind the table](../UPSTREAM.md#upstream-pointers).
 
 ### Publish a pass into a target
 
@@ -2718,7 +2767,9 @@ npm run worker -- record --request "$request_id" --from "$return_slot"
 ```
 
 Use the `requestId` and `returnSlot` printed for the batch as the two shell
-variables above. Give the worker its printed `prompt` and `inputDirectory`.
+variables above. Give the worker its printed `prompt` and `inputDirectory`,
+which stay until the session's dispatch ends, so a turn may end before the
+worker has read them.
 Save the complete worker JSON to the assigned slot before running `record`.
 Supply the `--host`, `--model`, `--effort`, `--duration-ms` and `--tokens`
 the host reports. The record files what the session attests: a value left
@@ -4197,8 +4248,27 @@ The update reaches the instance's `main` through its own update pull
 request, so a later order's pull request carries only that order's commits.
 The example names the starter remote `upstream`.
 
-Before step 1, read the release's Read before upgrading. An instance whose
-kit is older than v1.0.0 first does what
+Before step 1, read the release's Read before upgrading, which the starter's
+tag for that release carries. The first line below fetches every starter tag
+under `refs/upstream-releases/` and adds no tag to this instance; the second
+prints the newest release's note:
+
+<!-- operator-commands take-release -->
+```sh
+git fetch --no-tags upstream '+refs/tags/*:refs/upstream-releases/*'
+git for-each-ref --sort=-version:refname --count=1 --format='%(contents)' refs/upstream-releases
+```
+
+- An instance that skipped releases raises `--count` until the notes reach
+  the release `UPSTREAM.md` names, the one this instance holds.
+- An owner who takes a named release and not the newest reads that
+  release's note
+  ([Preview a named starter release](#preview-a-named-starter-release)).
+- A tag that prints only its name and core's commit was published before
+  the tags carried the note: read that release's note on core's GitHub
+  Release of the same name.
+
+An instance whose kit is older than v1.0.0 first does what
 [An instance older than v1.0.0](#an-instance-older-than-v100) lists as due
 before the release is taken.
 
@@ -4215,7 +4285,7 @@ opens the pull request without the publish
    of its export and refuses a manifest naming a later one; the incoming
    launchpad knows every path it ships.
 
-   <!-- operator-commands take-release: Take a release on your own word, never in a planning pass, and read its Read before upgrading first: tell a plain session in `main` to take the starter update, or type these lines yourself, one at a time. The first block previews the starter's revision and changes nothing: read its rows, above all each `both changed:` file and each `refused` kit file. The second takes the update on a `chore/` branch, regenerates what this instance generates and opens the update's pull request, which you merge with a merge commit; the third finishes in `main`. Stop after the `git merge` line. For each `both changed:` file, whether or not the merge stopped on it, run `git checkout main -- <path>` to keep this instance's bytes; where that checkout says the path did not match any file known to Git, this instance deleted the file, so run `git rm <path>` to keep it deleted. If the merge stops on `.claude/harness-manifest.json`, as it can where this instance has a host the starter lacks, run `git checkout main -- .claude/harness-manifest.json`, which the next line's emit rewrites. Then go on from the emit. Before publishing, write the body at `docs/control/local/plan/update-body.md` with the title as its opening level-one heading. If the publish refuses, the refusal says what to do; if the finish refuses, it names the fact, and past its time bound it prints the lines that finish by hand. -->
+   <!-- operator-commands take-release: Take a release on your own word, never in a planning pass, and read its Read before upgrading first: tell a plain session in `main` to take the starter update, or type these lines yourself, one at a time. The first block prints that note for the newest release. The second previews the starter's revision and changes nothing: read its rows, above all each `both changed:` file and each `refused` kit file. The third takes the update on a `chore/` branch, regenerates what this instance generates and opens the update's pull request, which you merge with a merge commit; the fourth finishes in `main`. Stop after the `git merge` line. For each `both changed:` file, whether or not the merge stopped on it, run `git checkout main -- <path>` to keep this instance's bytes; where that checkout says the path did not match any file known to Git, this instance deleted the file, so run `git rm <path>` to keep it deleted. If the merge stops on `.claude/harness-manifest.json`, as it can where this instance has a host the starter lacks, run `git checkout main -- .claude/harness-manifest.json`, which the next line's emit rewrites. Then go on from the emit. Before publishing, write the body at `docs/control/local/plan/update-body.md` with the title as its opening level-one heading. If the publish refuses, the refusal says what to do; if the finish refuses, it names the fact, and past its time bound it prints the lines that finish by hand. -->
    ```sh
    git config remote.upstream.tagOpt --no-tags
    git fetch --no-tags upstream
@@ -4340,6 +4410,7 @@ opens the pull request without the publish
   planning branch.
 
 Decisions:
+[a starter's tag and Release carry the release's note](../UPSTREAM.md#upstream-pointers),
 [the paths that keep an update from finishing](../UPSTREAM.md#upstream-pointers),
 [passes take no update unasked, and the opt-out](evidence/WO-258/decisions.md#wo-258-d005),
 [a host's surfaces through an update](evidence/WO-258/decisions.md#wo-258-d004),
@@ -4507,13 +4578,15 @@ Decisions:
 
 To select one starter tag without adding it to the instance's tags, fetch
 it into a non-tag ref and use that ref for both the detached worktree and
-the preview revision:
+the preview revision. The second line prints that release's Read before
+upgrading, which the owner reads before the preview:
 
 <!-- operator-commands aside: a named starter release's preview, the alternative to the step's preview of the starter's main -->
 ```sh
-git fetch --no-tags upstream refs/tags/v0.85.0:refs/upstream-releases/v0.85.0
-git worktree add --detach .runtime/upstream-preview refs/upstream-releases/v0.85.0
-node .runtime/upstream-preview/scripts/launchpad.mjs preview --from refs/upstream-releases/v0.85.0
+git fetch --no-tags upstream refs/tags/v1.18.1:refs/upstream-releases/v1.18.1
+git for-each-ref --format='%(contents)' refs/upstream-releases/v1.18.1
+git worktree add --detach .runtime/upstream-preview refs/upstream-releases/v1.18.1
+node .runtime/upstream-preview/scripts/launchpad.mjs preview --from refs/upstream-releases/v1.18.1
 git worktree remove .runtime/upstream-preview
 ```
 

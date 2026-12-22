@@ -60,9 +60,15 @@ implementation aims to improve operator flow by moving recurring supervision,
 coordination, recovery and verification into dependable machinery, while
 preserving correctness, authority, evidence, privacy and recoverability.
 
-The current [critical-path plan](../planning/critical-path-2026-09-08.md) targets
-the always-on runtime, its first real external source change and an independently
-verified source-to-deliverable loop.
+The current outcome is the one this root's owner has recorded. In core it is
+the _Focus_ of `docs/planning/sequence.md`: one instance on the operator's
+managed work machine, shared by a small team, and what it must do there. The
+table _Where the focus stands_ below it says what an instance has today and
+what is missing. An order is on the path
+when it moves that outcome or removes a stop that an instance, the operator
+or every order meets. The
+[critical-path plan of 2026-09-08](../planning/critical-path-2026-09-08.md)
+is the record of the path before it.
 
 <!-- dotln-goal-rules:start -->
 
@@ -2095,7 +2101,20 @@ Preconditions and inputs:
    Successful `plan publish`, the cutoff or `npm run plan -- cancel <slug>`
    ends the grant. A later pass reads its own policy.
    [Planning dispatch decision](../../UPSTREAM.md#upstream-pointers).
-2. Read `npm run plan -- failures`; route each failed report's cause in the pass.
+2. Start from the product. Read what this root's owner is after and how far
+   it stands. In core that is the _Focus_ of `docs/planning/sequence.md`,
+   with the table of where it stands, and `docs/planning/operator-intent.md`.
+   In an instance it is the layout of the initiative the pass serves
+   ([Plan an initiative in waves](../KIT.md#plan-an-initiative-in-waves)) or,
+   where there is none, the owner's dispatch. Say in the pass's answer what
+   of it the pass moves.
+
+   The readings that follow are the kit's own. They show what stops an
+   instance, the operator or every order, and a pass that plans from them
+   alone plans the kit's work on itself
+   ([the pass of 2026-12-21](../../UPSTREAM.md#upstream-pointers)).
+
+   Read `npm run plan -- failures`; route each failed report's cause in the pass.
    Its `pairedRounds` table counts, for every order whose header declares a
    paired first round and whose decisions record that round's findings, what
    only the combined worker found, what only the three kinds found and what
@@ -2135,12 +2154,34 @@ Preconditions and inputs:
    command expose the remaining pages; a page is at most 8 KB and eight rows.
    Unresolved items remain queued across passes even when this pass does not
    choose them. The feed is navigation, not authority to activate an order.
-3. Equip Beware of Naive Interventionism and Do Nothing: every candidate the
-   pass declines is recorded as a NoOp with its evidence and reversal
-   condition, in the `NoOpIntent` shape, so a later pass sees what was weighed.
-   A standard pass files an order only for a reopening condition that has
-   occurred or an operator direction, and disposes every other row it reads
-   ([2026-09-27 pass](../planning/passes/onesie-twosie-followup-drain-2026-09-27.md#13-the-operators-answer-decisions-made-under-delegation)).
+3. Choose as the operator's partner. Choosing what not to build is the
+   planner's work ([the core bet](../../UPSTREAM.md#upstream-pointers)),
+   and an order that meets the letter of a request without its goal is
+   worth nothing ([Quality](../../UPSTREAM.md#upstream-pointers)). For each order the pass
+   would file, say who gets what they lack today or whose stop it removes,
+   and compare it with the strongest product work it would displace and with
+   doing nothing ([§Goal-aligned decisions](#goal-aligned-decisions)). No
+   queue has to drain first.
+
+   A request, a complaint and a reopening condition that has occurred are
+   reasons to weigh something, and none is a reason to file it. This
+   replaces [the rule of 2026-09-27](../planning/passes/onesie-twosie-followup-drain-2026-09-27.md#13-the-operators-answer-decisions-made-under-delegation),
+   under which a direction or an occurred condition was enough. Where the
+   evidence says something else than the operator does, say so with what you
+   recommend, and keep to it until the evidence changes.
+
+   Act on what the pass recommends in the same turn. An act that is the
+   operator's alone, such as the withdrawal of an order that has started,
+   goes into the plan, and the merge puts it in force
+   ([how work runs §4](14-how-work-runs.md#4-how-the-queue-runs)). Leave the
+   operator no step to do by hand.
+
+   No phase is dispatched in a withdrawn order's worktree. Its own log does
+   not hold the withdrawal and still reads as open. It also holds intake and
+   journals that exist nowhere else, so no session removes it by hand.
+
+   Record a decline that a later pass would otherwise weigh again, with its
+   evidence and what reopens it, in the `NoOpIntent` shape.
 4. `ideation:` entries in the same dispatch run the complete ideation pipeline
    first; their synthesis is planning input.
 5. An instance's observations and requests arrive from its root
@@ -2160,17 +2201,21 @@ Preconditions and inputs:
    `9006bd8cbcdabb5647594adb6893150aaff9e5a8ee74260a4e890e9cba3d69ae`;
    [the 2026-11-09 pass](../planning/passes/whole-plan-and-codebase-review-2026-11-09.md)).
    The pass reads each item against the
-   record it names, files, declines or defers it with its reopening
-   condition, and answers in a paste-ready block the instance's next pass
-   reads; an item is evidence the operator carried, never operator direction
+   record it names and files, declines or defers it with its reopening
+   condition, and its document answers each item under _Orders_ or
+   _Declined_. What ships reaches the instance in the release that carries
+   it, whose Read before upgrading says what its owner must know. The rest
+   the instance's next pass reads in core's planning documents, at the commit
+   the instance's `UPSTREAM.md` names
+   ([What core should hear](../KIT.md#what-core-should-hear)). No pass writes
+   a block for the operator to carry unless the operator asks for one. An
+   item is
+   evidence the operator carried, never operator direction
    (the 2026-10-20 and 2026-10-21 passes). An ask names the remedy its
    instance's session chose: the pass reads the evidence under it against
    what the operator needs from that host before it reads the remedy, and
    files the remedy only when the two agree (the host-refusal screen below;
-   the 2026-11-08 pass). When the pass files an order for an item,
-   its answer says whether the item blocks the instance's next order, so
-   the instance waits for the carrying release, or is a convenience with a
-   working route today, so the instance continues; a release's Read before
+   the 2026-11-08 pass). A release's Read before
    upgrading says what an instance must read, and nothing else obliges an
    instance to take it (operator question, 2026-10-22). A private instance
    whose operator never clones core carries its needs the same way, in the
@@ -3450,16 +3495,25 @@ cleanliness, remote binding and ancestry, then updates a disposable worktree
 bundle comparison, harness check, kit verify and exact staged-file check run
 before the hookless push. Before the branch push, an existing sibling tag must name the proposed
 refresh commit or a proven prior refresh of the same core release. GitHub
-availability and authentication precede the tag push. After the branch push,
-core's release tag name is pushed
-as an annotated tag onto the refresh commit through the same isolated lane
-and the sibling's GitHub Release is created pointing at it, with a one-line
-body naming core's Release, so a fork previews `--from vX.Y.Z`; a retry
-finds both and reports current. On an already-current sibling with a missing tag,
-the tag targets the earliest ancestor whose committed manifest names that exact
-core commit and release tag. The tag's name is core's. A fork configures
-`remote.upstream.tagOpt=--no-tags`, fetches with `--no-tags`, and previews a
-named starter release through a non-tag ref. Local instance release checks
+availability and authentication precede the tag push.
+
+After the branch push, core's release tag name is pushed as an annotated tag
+onto the refresh commit through the same isolated lane and the sibling's
+GitHub Release is created pointing at it, so a fork previews
+`--from vX.Y.Z`. The tag's message and the Release's body name core's release
+and commit and then carry its Read before upgrading, the reviewer's items and
+the derived notices as core's own notes print them, because an instance's
+owner may hold the starter alone. The kit guide's §Take a starter update
+prints it from the tag. A retry finds both and reports current; it rewrites
+neither, and admits a Release published with the one sentence that stood
+before the section
+([decision](../evidence/WO-351/decisions.md#wo-351-d003--a-starters-tag-and-release-carry-the-releases-upgrade-note)).
+On an already-current sibling with a missing tag, the tag targets the
+earliest ancestor whose committed manifest names that exact core commit and
+release tag. The tag's name is core's.
+
+A fork configures `remote.upstream.tagOpt=--no-tags`, fetches with
+`--no-tags`, and previews a named starter release through a non-tag ref. Local instance release checks
 exclude annotated tags whose message begins `Starter <tag>` and binds a
 `Core commit:`; ordinary tags reachable from the current `HEAD` still count.
 Both `check-surfaces --local` and `release prepare --local` use that ancestry
@@ -5008,8 +5062,8 @@ and generated evidence, including fixtures, manifests and installed guidance.
   scratch repository, and teardown is never forced.
 - **Comments (WO-188).** Where a comment stands, how long it and a test title
   may be, and how a message reads is
-  [one table](15-what-each-document-says.md#code), which a check holds changed
-  lines to from WO-355's release. A comment says what the code does or why, in
+  [one table](15-what-each-document-says.md#code), a convention the writer
+  follows and the reviewer reads against. A comment says what the code does or why, in
   words a reader who has not seen the order understands; an order, report,
   finding or decision identifier never leads or replaces that explanation,
   and a report-local label (a verification or final-review finding label, a
@@ -5193,7 +5247,8 @@ and generated evidence, including fixtures, manifests and installed guidance.
     it under its own command mode. One queued under no command mode is the
     host's where it names a background task whose dispatch this session's
     journal holds, and the journal holds no end of that task read from
-    before the notification was queued. Otherwise it is read as the
+    before the notification was queued. For a worker resumed by message, an
+    end from before the resume does not count. Otherwise it is read as the
     operator's message: it names a task the session did not start, or one
     whose end the journal already holds. Where the transcript holds no row
     for the prompt yet, its form decides, and that form is one whole
@@ -5215,7 +5270,11 @@ and generated evidence, including fixtures, manifests and installed guidance.
   durations, and usage counters with source and cutoff. Missing values remain
   `unknown` with a cause. Within a dispatch, the earliest terminal observation
   fixes a task's state and elapsed time; later statusless reads, errors or stops
-  cannot restart it. Claude's prompt hook reads native task notices directly
+  cannot restart it. A message that resumes a finished worker does: the worker
+  counts as running until a notice names that message as the call it answers,
+  and a repeat of an earlier notice ends nothing
+  ([decision](../evidence/WO-351/decisions.md#wo-351-d009--an-ending-belongs-to-the-message-it-answers)).
+  Claude's prompt hook reads native task notices directly
   when the transcript has not yet flushed them. Bounded terminal notice
   envelopes also journal as host messages and are excluded from operator
   intervention counts. A background worker's hand-back journals as the
